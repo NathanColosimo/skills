@@ -17,6 +17,7 @@ work; see [Attribution](#attribution) at the end.
 | `stacked-prs` | "stacked PRs", "stack" | Creates, restacks, and merges GitHub's native stacked PRs with `gh stack`. Restacks after squash merges. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or thread, and keeps their credit. |
 | `grilling` | "grill me" | Questions me about a plan in rounds, with a recommended answer for each, until we agree on every decision. |
+| `find-the-hill` | "find the hill" | Turns a fuzzy task into a goal an agent can hill-climb on its own: a score to push and a check it can't game. Ends with a prompt to send. |
 | `retro` | `/retro` | Reviews a session and suggests changes to checks, instructions, skills, and tools that would make future sessions better. `land` uses it for its retro. |
 
 Default reviewers: GPT Sol 6.2 (high reasoning). Council: Claude Opus 5.5 and GPT Sol 6.2, both at high reasoning.
