@@ -17,6 +17,7 @@ work; see [Attribution](#attribution) at the end.
 | `stacked-prs` | "stacked PRs", "stack" | Creates, restacks, and merges GitHub's native stacked PRs with `gh stack`. Restacks after squash merges. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or thread, and keeps their credit. |
 | `grilling` | "grill me" | Questions me about a plan in rounds, with a recommended answer for each, until we agree on every decision. |
+| `find-the-hill` | "find the hill" | Turns a fuzzy task into something an agent can hill-climb alone: a score, a checker it can't edit, guards, and a stop rule. Ends with a loop prompt for me to approve. |
 | `retro` | `/retro` | Reviews a session and suggests changes to checks, instructions, skills, and tools that would make future sessions better. `land` uses it for its retro. |
 
 Default reviewers: GPT Sol 6.2 (high reasoning). Council: Claude Opus 5.5 and GPT Sol 6.2, both at high reasoning.
@@ -75,4 +76,6 @@ Edit this repo, not the installed copies. An update overwrites those.
 | `design` (landing pages) | [taste-skill](https://github.com/leonxlnx/taste-skill) | leonxlnx |
 | `stacked-prs` | [gh-stack skill](https://github.com/github/gh-stack/tree/main/skills/gh-stack) | GitHub |
 | `stacked-prs` | [dsh-merging-stacked-prs](https://github.com/deepseek-ai/deepseek-harness/tree/main/.agents/skills/dsh-merging-stacked-prs) | DeepSeek |
+| `find-the-hill` | [pstack](https://github.com/cursor/plugins/tree/main/pstack) (ideas from its hillclimb playbook and `sharpen`, rewritten) | Lauren Tan (poteto) |
+| `find-the-hill` | [T3 Code hill-climb PRs](https://github.com/pingdotgg/t3code/pull/24837) (examples) | Theo Browne |
 | `pr-writing` | [What My Pull Requests Look Like Now](https://hugorcd.com/writing/what-my-pull-requests-look-like-now) and his `pr-writing` skill | Hugo Richard |

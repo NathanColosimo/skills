@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find the hill"
+  short_description: "Turn a fuzzy task into a score an agent can climb in a loop"
+  default_prompt: "Use $find-the-hill to make this task something an agent can hill-climb."
