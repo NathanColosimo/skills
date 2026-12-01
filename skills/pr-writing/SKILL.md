@@ -129,8 +129,11 @@ Show what you saw, in the form that fits the change:
   got worse, a path nobody tried.
 - **Demo or sanitized data only.** No real users, emails, tokens, or private
   messages.
-- **Look at every capture** and check its link loads. Attach media to the PR;
-  never commit it. If you can't upload it, say so.
+- **Look at every capture, then attach it** with `gh pr create|edit|comment
+  --attach <abs path>` (gh 2.99+). Write `![alt](<abs path>)` in the body with
+  the same path and gh swaps in the uploaded URL. The `pull_request_*` tools
+  can't upload. Never commit media. Check the posted body has no local paths
+  left; if an upload fails, say so with the error.
 
 ## Filing
 
