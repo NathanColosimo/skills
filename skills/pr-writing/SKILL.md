@@ -130,10 +130,12 @@ Show what you saw, in the form that fits the change:
 - **Demo or sanitized data only.** No real users, emails, tokens, or private
   messages.
 - **Look at every capture, then attach it** with `gh pr create|edit|comment
-  --attach <abs path>` (gh 2.99+). Write `![alt](<abs path>)` in the body with
-  the same path and gh swaps in the uploaded URL. The `pull_request_*` tools
-  can't upload. Never commit media. Check the posted body has no local paths
-  left; if an upload fails, say so with the error.
+  --body-file <file> --attach <path>` (gh 2.103+), even where the harness
+  prefers its `pull_request_*` tools: they can't upload. Keep captures next to
+  the body file and write `![alt](./shot.png)`; gh swaps in the uploaded URL.
+  Never commit media. Check the post has no local paths left. If an upload
+  fails and gh posted anyway, edit that post instead of posting again, retry
+  or remove each local path, and report the error.
 
 ## Filing
 
