@@ -10,7 +10,7 @@ work; see [Attribution](#attribution) at the end.
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for me to merge. |
 | `land` | "land" | Merges a finished PR (through the merge queue if there is one), watches the deploy and production, closes related issues and PRs, and runs a retro only when something is worth fixing. |
-| `review-loop` | "review loop", "sol loop", "council" | Reviews with other models in a loop until a stop condition, pushes back on overreach, and ends with a simplify pass. |
+| `review-loop` | "review loop", "astra loop", "council" | Challenges the design, checks fixes with other models, and simplifies the whole diff again after review. |
 | `pr-writing` | "file a PR" (and automatic for comments) | Writes branch names, PR titles, descriptions, and comments. Titles say the purpose, descriptions open with In short, type, and risk, and private details stay out of public repos. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots until it's ready, and fixes real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides whether it should still exist. |
@@ -21,7 +21,7 @@ work; see [Attribution](#attribution) at the end.
 | `lay-out-options` | "lay out options" | Researches a problem, lays out two or three real options with a recommendation, and writes a plan once I pick one. Changes nothing until then. |
 | `retro` | `/retro` | Reviews a session and suggests changes to checks, instructions, skills, and tools that would make future sessions better. `land` uses it for its retro. |
 
-Default reviewers: GPT Sol 6.2 (high reasoning). Council: Claude Opus 5.5 and GPT Sol 6.2, both at high reasoning.
+The [review loop](skills/review-loop/SKILL.md) uses GPT-6.2 Astra at high reasoning. Council adds Claude Opus 5.5 at high reasoning.
 
 ## Guides
 

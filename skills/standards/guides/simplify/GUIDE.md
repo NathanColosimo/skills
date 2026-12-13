@@ -15,34 +15,33 @@ Before touching code, write one sentence for each problem the change fixes:
 - what they see: the wrong result, the stuck spinner, the lost edit;
 - how often: every visit, on startup, only under a race between two writes.
 
-Keep the one or two that matter. Anything theoretical, a race no user would
-notice, or "defense in depth" gets cut, along with the code that handles it.
-Size compatibility and concurrency handling to the callers that really exist
-(`standards` section 2).
+Keep every real case in scope, including those found during review. Drop
+hypothetical cases and code that only serves them (`standards` section 2).
 
-## 2. Prove each one on the base branch
+## 2. Prove each case
 
-Reproduce each named problem on the base branch, not on your branch: a test
-that fails there, or a precise trace through the code. If you can't show it
-happens, drop it.
+Show each problem with a failing test or a precise trace on the base branch.
+For a regression introduced by the change, show what worked on the base
+and where the new code breaks it. Drop cases you can't demonstrate.
 
-## 3. Write the smallest fix
+## 3. Reconsider the design before cutting lines
 
-- Apply `standards` sections 1 and 2 to the fix.
-- Add no machinery from `standards` section 5 unless the fix is impossible
-  without it. If you add one, name the problem from step 1 that comes back
-  without it.
-- One focused regression test per named problem. No matrix of orderings and
-  races.
+Start from the base. Knowing all the cases now, what would you write from
+scratch? Sketch the smallest change that reuses existing behavior. Name the
+helpers, state or separate code paths that would disappear. Can one change
+there replace several review fixes?
 
-## 4. Cut until nothing moves
+Compare both designs against the same cases. Take the simpler one or name
+the concrete requirement it misses. A smaller line count alone proves little.
 
-Reread the diff as a skeptical reviewer. For every added line, file, type,
-piece of state, helper, comment, and test, ask: does a named problem come back
-without this? If not, delete it.
+## 4. Cut what the design no longer needs
 
-Repeat on the new diff until a full pass deletes nothing. Then run the checks,
-and redo the step 2 proof for anything the cuts touched.
+Delete anything the named cases no longer need. Repeat until a pass removes
+nothing. Keep focused regression tests for distinct failures. Before removing
+or combining tests, point to the surviving assertion for each failure on the
+same path. A manual check cannot replace it.
+
+Run the checks and repeat the step 2 proof for anything you changed.
 
 ## 5. Decide whether it should exist
 
@@ -51,8 +50,15 @@ dropping the change. A small benefit doesn't justify the cost of keeping code.
 
 ## 6. Report
 
+At each measurement, count only files in scope. Start with
+`git diff --numstat <base>`. For each untracked file, include the counts from
+`git diff --no-index --numstat -- /dev/null <file>` (exit 1 means it differs).
+
 - What a user saw before and sees now, in 3-6 plain bullets.
-- The size before and after (`+added/-removed`), what you cut, and why.
+- What you reused and removed, or why the simpler design fell short.
+- Before and after, give `+added/-removed` separately for production code
+  and tests, plus total lines touched (additions + deletions) across all files.
+- Flag any lost regression coverage and why.
 - The proof from step 2 and the checks you ran.
 - Or the recommendation to close, with the evidence.
 
