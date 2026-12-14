@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Review a change with other models in a loop until a stop condition is met. Use when the user says "review loop", "sol loop", "council", or asks to review with specific models until something is true.
+description: Review a change with other models in a loop until a stop condition is met. Use when the user says "review loop", "astra loop", "council", or asks to review with specific models until something is true.
 ---
 
 # Review loop
@@ -13,9 +13,9 @@ are wrong or overreaching.
 
 **Reviewers:**
 
-- Default, and "sol loop": **GPT Sol 6.2** at high reasoning.
-- "council": **Claude Opus 5.5** at high reasoning and **GPT Sol 6.2** at high
-  reasoning, in parallel.
+- Default and "astra loop" use **GPT-6.2 Astra** at high reasoning.
+- "council" runs the default reviewer and **Claude Opus 5.5** at high
+  reasoning in parallel.
 - If the user names models, use those instead, at high reasoning.
 
 Resolve the model IDs at runtime. If a reviewer is unavailable, report that
@@ -46,7 +46,7 @@ out of budget is not approval.
    that cover it.
 4. Write the intent (the problems the change fixes) and what is out of scope,
    in 1-2 sentences.
-5. Record the size: `git diff --shortstat <base>`.
+5. Record the size using the simplify guide's counting rule.
 
 ## 3. Start reviewers
 
@@ -71,12 +71,15 @@ Separate improvements (other paths, rare cases, small perf costs, extra
 compatibility) are nits.
 Every blocker or should about behavior needs a scenario: the steps a real user
 or caller takes, what they see, and how likely it is. Without one, it's a nit.
-Also list code the change could delete and still fix its intent: unused
-machinery, guards for cases that can't happen, tests that repeat each other.
-Each deletion is a should.
+Independently sketch a simpler way to meet the whole intent from the base.
+Name what you would reuse and what could disappear. If the current design
+is already simplest, name the requirement that rules out the alternative.
+Flag redundant code and tests. For a test, point to the surviving assertion
+that catches the same regression.
 Reply:
 VERDICT: APPROVE or CHANGES
 SCORE: <n>/10
+DESIGN: <simpler approach or why the current one earns its complexity>
 S1 [blocker|should|nit] <file>:<line> <claim>. Scenario: <steps → what goes wrong>. Fix: <suggestion>
 D1 [should] <file>:<lines> <what to delete and why the intent still holds>
 ```
@@ -89,8 +92,8 @@ the brief.
 
 Check every finding against the code yourself, and set its severity yourself.
 
-- **Agree:** make the smallest fix. Narrow a condition before adding a guard,
-  and add a guard before adding a mechanism.
+- **Agree:** group findings by cause. Prefer one fix that removes the need for
+  several patches. Narrow a condition before adding a guard.
 - **Disagree:** say why, with evidence (`file:line`, a test, output).
 - **Decline:** out of scope or a nit. One line, listed as a follow-up.
 
@@ -103,9 +106,8 @@ Decline overreach, with a reason:
 - anything that grows the diff when the change is correct and complete
   without it. That's a follow-up PR.
 
-Never agree just to end the loop. After fixing, re-run the checks and
-`git diff --shortstat <base>`. If review grew the diff, revert every addition
-that no scenario justifies.
+Check the design proposal against the same cases as your own. After fixing,
+run the checks and measure again. Remove additions no scenario justifies.
 
 Keep a ledger: id, reviewer, severity, outcome (fixed, disagreed, declined),
 and the evidence.
@@ -113,18 +115,20 @@ and the evidence.
 ## 5. Next round
 
 Start another round only if budget remains and the stop condition isn't met.
-Send the round 1 brief, the ledger, and the change since the last round. Ask
-each reviewer to check only open ids and changed code, and to mark each old id
-`resolved` or `still open: <reason>`.
+Send the ledger and the change since the last round with the original brief.
+Ask reviewers to check open findings and changed code, marking each old id
+`resolved` or `still open: <reason>`. Include the whole design comparison
+only if fixes changed the approach or added complexity.
 
 If a reviewer still disputes an item after two replies, stop arguing. Give
 both sides in 2-3 lines each and let the user decide.
 
 ## 6. Finish
 
-Run the simplify guide on the whole diff again, because review fixes pile up
-and nothing else removes them. If that changed behavior, re-run the checks and
-send one short confirmation round on the changed code.
+Run the simplify guide again on the whole diff against the original base.
+Include every case confirmed during review. If simplification changed the
+design, behavior or coverage, send the changes for one short confirmation
+round. Ask reviewers to check the result against those cases.
 
 Don't push during the loop. Push afterwards only if the user asked you to
 push, ship, or update the PR.
@@ -137,7 +141,7 @@ the PR exists, or add it when the PR is filed:
 
 | Reviewer | Round 1 | Round 2 |
 | --- | --- | --- |
-| GPT Sol 6.2 | 7/10 | 9/10, approved |
+| GPT-6.2 Astra | 7/10 | 9/10, approved |
 ```
 
 Write `no score` when a reviewer gave none.
