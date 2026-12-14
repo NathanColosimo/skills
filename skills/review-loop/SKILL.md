@@ -13,7 +13,7 @@ are wrong or overreaching.
 
 **Reviewers:**
 
-- Default and "astra loop" use **GPT-6.2 Astra** at high reasoning.
+- Default and "astra loop" use **GPT-6.3 Astra** at high reasoning.
 - "council" runs the default reviewer and **Claude Opus 5.5** at high
   reasoning in parallel.
 - If the user names models, use those instead, at high reasoning.
@@ -141,7 +141,7 @@ the PR exists, or add it when the PR is filed:
 
 | Reviewer | Round 1 | Round 2 |
 | --- | --- | --- |
-| GPT-6.2 Astra | 7/10 | 9/10, approved |
+| GPT-6.3 Astra | 7/10 | 9/10, approved |
 ```
 
 Write `no score` when a reviewer gave none.
