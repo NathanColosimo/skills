@@ -21,7 +21,7 @@ work; see [Attribution](#attribution) at the end.
 | `lay-out-options` | "lay out options" | Researches a problem, lays out two or three real options with a recommendation, and writes a plan once I pick one. Changes nothing until then. |
 | `retro` | `/retro` | Reviews a session and suggests changes to checks, instructions, skills, and tools that would make future sessions better. `land` uses it for its retro. |
 
-The [review loop](skills/review-loop/SKILL.md) uses GPT-6.3 Astra at high reasoning. Council adds Claude Opus 5.5 at high reasoning.
+The [review loop](skills/review-loop/SKILL.md) uses GPT-6.3 Astra at high reasoning. Council adds Claude Opus 5.6 at high reasoning.
 
 ## Guides
 
