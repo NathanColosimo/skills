@@ -14,7 +14,7 @@ are wrong or overreaching.
 **Reviewers:**
 
 - Default and "astra loop" use **GPT-6.3 Astra** at high reasoning.
-- "council" runs the default reviewer and **Claude Opus 5.5** at high
+- "council" runs the default reviewer and **Claude Opus 5.6** at high
   reasoning in parallel.
 - If the user names models, use those instead, at high reasoning.
 
