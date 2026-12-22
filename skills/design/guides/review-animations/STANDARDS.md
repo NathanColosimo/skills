@@ -120,7 +120,8 @@ the bottom, which also makes swipe-to-dismiss feel obvious.
 
 Go slow where the user is deciding and fast where the system responds. A
 hold-to-delete overlay fills over 2s, linear, and snaps back in 200ms,
-`ease-out`, on release. An exit can also be faster than its entrance.
+`ease-out`, on release. Prefer a faster
+exit wherever uneven timing fits.
 
 ## Performance
 
@@ -205,8 +206,8 @@ that help understanding; remove movement and position changes.
 
 ## Checking how it feels
 
-When you can't judge motion from the code, recommend one of these instead of
-guessing:
+When you can't judge motion from the code, recommend the checks that apply
+instead of guessing. Gestures always need the real device.
 
 - **Slow motion:** raise the duration 2-5x, or use the DevTools Animations
   panel. Check that colors crossfade cleanly, the easing doesn't stop

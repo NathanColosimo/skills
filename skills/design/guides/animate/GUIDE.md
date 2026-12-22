@@ -68,6 +68,7 @@ Write the code. Then add a few lines:
 - **The ingredients:** tool, properties, curve, and duration or spring config,
   one line each.
 - **What to check by eye:** when the result depends on feel you can't judge
-  from code, say so and pick a check from "Checking how it feels" in STANDARDS.
+  from code, say so and list the checks that apply from "Checking how it feels"
+  in STANDARDS. Gestures always need a real device.
 
 Keep it short. The code is the deliverable.
