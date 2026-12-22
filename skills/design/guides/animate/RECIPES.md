@@ -3,7 +3,7 @@
 Starting points for the most common cases. Start from the recipe and adapt it.
 
 The curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens
-defined in [GUIDE.md](GUIDE.md).
+defined in [../review-animations/STANDARDS.md](../review-animations/STANDARDS.md).
 
 
 ## Button press
@@ -181,8 +181,6 @@ For a list or grid the user sees occasionally, not one they scroll past all day.
 }
 ```
 
-Stagger is decoration. It must never block interaction while it plays.
-
 
 ## Hold to confirm
 
@@ -261,12 +259,7 @@ if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
 element.style.transform = `translateY(${distance}px)`;
 ```
 
-Get these four details right:
-
-- **Capture the pointer** once the drag starts, so it continues when the pointer leaves the element.
-- **Ignore extra touches:** `if (isDragging) return` on new touch points, or switching fingers mid-drag makes the element jump.
-- **Dampen past the edge:** dragging beyond a natural boundary moves the element less the further it goes.
-- **Resist instead of stopping:** allow the over-drag with rising resistance rather than blocking it.
+Capture the pointer, ignore extra touches, and resist past the edge, as in "Gestures and drag" in [STANDARDS.md](../review-animations/STANDARDS.md).
 
 Settle with a spring, so an interrupted drag keeps its velocity:
 
@@ -292,7 +285,34 @@ When two states visibly overlap during a transition and no easing or duration fi
 }
 ```
 
-Without blur, the eye sees two objects swapping. With it, they read as one thing changing. Keep the blur under 20px; heavy blur is expensive, especially in Safari.
+Without blur, the eye sees two objects swapping. With it, they read as one thing changing.
+
+
+## Comparison slider
+
+Stack two images and clip the top one with `clip-path: inset(0 50% 0 0)`.
+Change the right inset as the user drags. No extra elements needed.
+
+
+## 3D depth
+
+`rotateX()`, `rotateY()`, and `transform-style: preserve-3d` give real depth
+in CSS: orbits, coin flips, cards with perspective. No JavaScript needed.
+
+```css
+.wrapper {
+  transform-style: preserve-3d;
+}
+
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotateY(0deg) translateZ(72px) rotateY(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateY(360deg) translateZ(72px) rotateY(0deg);
+  }
+}
+```
 
 
 ## Programmatic, without a library

@@ -7,8 +7,8 @@ carry out without any taste of its own.
 This guide audits and plans. The audit never changes source code. Code
 changes only when the user asks you to run a plan (see "Running a plan"). It
 doesn't review a single diff; for that, use the
-[review-animations guide](../review-animations/GUIDE.md). What to look for is
-in [AUDIT.md](AUDIT.md), the values are in
+[review-animations guide](../review-animations/GUIDE.md). What to look for and
+the values are in
 [../review-animations/STANDARDS.md](../review-animations/STANDARDS.md), and
 the plan format is in [PLAN-TEMPLATE.md](PLAN-TEMPLATE.md).
 
@@ -47,10 +47,16 @@ Useful searches: `transition`, `animation`, `@keyframes`, `motion.`,
 
 ## 2. Audit
 
-Check the eight categories in AUDIT.md. In a large repo, split the work across
-read-only subagents, one per category or per app area. Give each one the path
-to AUDIT.md and the category heading, the recon facts, and an instruction to
-return findings only, as `file:line` with evidence and no fixes.
+Check the seven categories in "Flag on sight" in STANDARDS.md. The best fix is
+often to delete the animation. Then look for missed opportunities: a few places
+that should animate but don't, each tied to a real problem you saw. For a
+deeper search, follow the
+[find-animation-opportunities guide](../find-animation-opportunities/GUIDE.md).
+
+In a large repo, split the work across read-only subagents, one per category or
+per app area. Give each one the path to STANDARDS.md and its category, the
+recon facts, and an instruction to return findings only, as `file:line` with
+evidence and no fixes.
 
 Pick a depth (default `standard`):
 

@@ -9,7 +9,7 @@ Starting points for the most common cases in a React Native app. Start from the 
 npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler expo-haptics
 ```
 
-Add `react-native-keyboard-controller` only for the keyboard recipe. Use `expo install`, not `npm install`, so versions match the SDK. `babel-preset-expo` sets up the worklets Babel plugin for you.
+Add `react-native-keyboard-controller`, `lottie-react-native`, or `@shopify/react-native-skia` only when you use them.
 
 `GestureHandlerRootView` wraps the app once. In Expo Router, put it in the root `_layout`:
 
@@ -43,10 +43,9 @@ const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);  // on-screen movement
 const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS sheet curve
 ```
 
-Three conventions used throughout:
+Conventions used throughout:
 
-- **Read and write shared values with `.get()` and `.set()`.** The Reanimated docs recommend this form for the React Compiler. `.value` still works, but the compiler can't see through it.
-- **Use `scheduleOnRN(fn, ...args)`** to call back to the React Native runtime from a worklet. It replaces the deprecated `runOnJS(fn)(...args)`.
+- **`.get()` and `.set()`, not `.value`,** and **`scheduleOnRN`, not `runOnJS`.** See step 6 in [GUIDE.md](GUIDE.md).
 - **Wrap gestures in `useMemo`.** Rebuilding a gesture on every render can reattach the recognizer and drop a drag in progress.
 
 **Gesture Handler v3:** Expo installs v2, and the recipes use its `Gesture.Pan()` builder. On v3 the builder is legacy. Each gesture is a hook that takes one config object: `onStart` becomes `onActivate`, `onEnd` becomes `onDeactivate`, and the `success` flag becomes `event.canceled` (inverted). The hook keeps its own identity, so drop the `useMemo`:
