@@ -269,12 +269,14 @@ A test should fail when behavior regresses, and only then.
 
 - **Remove tests that restate the code** (a lookup table, a mapping, a mock
   that replays the implementation, an expected value computed the way the code
-  computes it) and tests that can't fail. Expect a literal you know is right.
+  computes it) and tests that can't fail. Take expected values from a literal
+  you know is right, a worked example, or the spec.
 - **Tie tests to behavior, not internals.** Test through the public interface.
   A refactor that keeps behavior should not break a test.
 - **Use real dependencies when you can run them:** your own modules always, a
   real database, a local emulator, the real runtime. Mock only third-party
-  services with no test environment, and time and randomness.
+  services with no test environment, time and randomness, and a database or
+  file system you can't run.
 - **Avoid sleeps.** Wait for a condition or control the clock. To test a
   loading or error state, hold the request open and release it when the test
   is ready. If a sleep is the only option, keep it short and say why.

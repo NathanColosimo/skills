@@ -10,8 +10,7 @@ can't happen goes.
 ## 1. Name the impact
 
 Before touching code, write the sentence from `standards` section 0 for each
-problem the change fixes: who hits it (which user, screen, device, or job),
-what they see, and how often.
+problem the change fixes.
 
 Keep every real case in scope, including those found during review. Drop
 hypothetical cases and code that only serves them.

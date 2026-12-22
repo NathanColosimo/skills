@@ -20,20 +20,20 @@ edge case. If the right seam isn't clear, ask the user before you start.
    the reason you expect.
 2. **Green.** Write the least code that makes it pass. Don't build for tests
    you haven't written yet.
-3. **Repeat.** One behavior per cycle. Let each cycle shape the next test.
+3. **Repeat.** One behavior per cycle. Let each cycle shape the next test. A
+   batch of tests written before any code checks what you imagined, not what
+   you learned.
 
 Once everything is green, run the `standards` simplify pass. Refactoring is a
 separate step from the loop.
-
-Don't write all the tests first. A batch written before any code checks what
-you imagined, not what you learned.
 
 ## Writing the test
 
 - **Verify through the interface, not around it.** After `createUser`, read the
   user back with `getUser`, not with a database query.
-- **Assert on results,** not on call counts or call order. Name the test for
-  what the code does, not how.
+- **Assert on results.** Asserting on call counts or call order is a warning
+  sign, unless the count or order is the behavior, like a retry limit. Name the
+  test for what the code does, not how.
 - **Make the edges easy to mock.** Pass dependencies in instead of creating
   them inside. Give each external call its own function instead of one generic
   fetcher, so each mock returns one fixed shape.
