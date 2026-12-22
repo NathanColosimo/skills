@@ -17,7 +17,8 @@ costs one message.
 
 ## 2. Research before you ask
 
-Never ask the user for a fact you can look up. Go to the rawest source you can reach:
+Never ask the user for a fact you can look up. Go to the rawest source you can
+reach:
 
 - the code itself, and its history (`git log`, the PRs that shaped it);
 - a library's source, not just its docs;
