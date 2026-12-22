@@ -56,8 +56,8 @@ end up as a `<div>` dropdown with no focus management.
 
 [RECIPES.md](RECIPES.md) has ready implementations for: button press,
 dropdown, tooltip, modal, drawer, toast, accordion, staggered entrance,
-hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss, and crossfade
-blur. When the request matches one, start from the recipe.
+hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss, crossfade
+blur, comparison slider, and 3D depth. When the request matches one, start from the recipe.
 
 ## What to report
 

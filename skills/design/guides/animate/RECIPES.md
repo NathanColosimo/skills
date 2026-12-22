@@ -181,8 +181,6 @@ For a list or grid the user sees occasionally, not one they scroll past all day.
 }
 ```
 
-Stagger is decoration. It must never block interaction while it plays.
-
 
 ## Hold to confirm
 
@@ -287,7 +285,34 @@ When two states visibly overlap during a transition and no easing or duration fi
 }
 ```
 
-Without blur, the eye sees two objects swapping. With it, they read as one thing changing. Keep the blur under 20px; heavy blur is expensive, especially in Safari.
+Without blur, the eye sees two objects swapping. With it, they read as one thing changing.
+
+
+## Comparison slider
+
+Stack two images and clip the top one with `clip-path: inset(0 50% 0 0)`.
+Change the right inset as the user drags. No extra elements needed.
+
+
+## 3D depth
+
+`rotateX()`, `rotateY()`, and `transform-style: preserve-3d` give real depth
+in CSS: orbits, coin flips, cards with perspective. No JavaScript needed.
+
+```css
+.wrapper {
+  transform-style: preserve-3d;
+}
+
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotateY(0deg) translateZ(72px) rotateY(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateY(360deg) translateZ(72px) rotateY(0deg);
+  }
+}
+```
 
 
 ## Programmatic, without a library

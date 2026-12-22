@@ -62,14 +62,16 @@ Find other curves at [easing.dev](https://easing.dev/) or
 | Modals, drawers | 200-500ms |
 | Marketing, explanatory | Can be longer |
 
-Keep UI animations under 300ms. A 180ms dropdown feels more responsive than a
+Keep UI animations under 300ms. Bring one that's longer for no reason down to
+150-250ms. A 180ms dropdown feels more responsive than a
 400ms one. A faster spinner makes the same load feel shorter. In a toolbar,
 show tooltips after the first one instantly, with no delay or animation.
 
 ## Physical correctness
 
 - **Never start from `scale(0)`.** Nothing appears from nothing. Start from
-  `scale(0.9)` to `scale(0.97)` with `opacity: 0`.
+  `scale(0.9)` to `scale(0.97)` with `opacity: 0`. Content that swaps in place
+  stays subtler: `scale(0.95)` to `scale(0.97)`.
 - **Scale popovers from their trigger,** not the center:
   ```css
   .popover { transform-origin: var(--transform-origin); } /* Base UI */
@@ -104,8 +106,9 @@ tying it directly to the pointer, which feels mechanical.
 ## Interruptibility
 
 A CSS transition can be interrupted and retargets from where it is. A keyframe
-animation restarts from zero. Use transitions for anything triggered rapidly,
-like stacking toasts or toggles.
+animation restarts from zero. Use transitions for anything triggered rapidly or
+reversible mid-motion: stacking toasts, toggles, expand and collapse, list items
+entering and leaving.
 
 Use `@starting-style` to animate entry without JavaScript (see the toast
 recipe).
@@ -117,7 +120,7 @@ the bottom, which also makes swipe-to-dismiss feel obvious.
 
 Go slow where the user is deciding and fast where the system responds. A
 hold-to-delete overlay fills over 2s, linear, and snaps back in 200ms,
-`ease-out`, on release.
+`ease-out`, on release. An exit can also be faster than its entrance.
 
 ## Performance
 
@@ -132,7 +135,7 @@ hold-to-delete overlay fills over 2s, linear, and snaps back in 200ms,
   element.style.setProperty('--swipe-amount', `${d}px`); // bad: restyles all children
   element.style.transform = `translateY(${d}px)`;        // good: only this element
   ```
-- **Motion's `x`, `y`, and `scale` props are hardware-accelerated from
+- **Motion's `x`, `y`, `scale`, and `rotate` props are hardware-accelerated from
   `motion` 14.2.** Before 14.2 they run on the main thread and drop frames
   under load; upgrade or use the full transform string. Layout animations
   (`layout`, `layoutId`) run on the main thread in every version.
@@ -237,14 +240,14 @@ sections above.
   `transform-origin: center`, or none, on something anchored to a trigger; a
   pressable element with no press feedback.
 - **Interruptibility:** keyframes on toasts, toggles, gestures, or anything
-  triggered rapidly; a drag that dismisses only on distance, or stops hard at
+  triggered rapidly or reversible, like expand and collapse; a drag that dismisses only on distance, or stops hard at
   its edge; the same timing for press and release.
 - **Performance:** `transition: all`; animated layout properties; Motion
-  `x`/`y`/`scale` props before `motion` 14.2, or layout animations, while the
+  `x`/`y`/`scale`/`rotate` props before `motion` 14.2, or layout animations, while the
   page is busy; a CSS variable on a parent driving a child's transform; a
   `requestAnimationFrame` loop doing what CSS could; blur of 20px or more.
 - **Accessibility:** movement with no `prefers-reduced-motion` handling, or
   handling that removes all feedback; ungated `:hover` motion.
 - **Cohesion and tokens:** several curves or durations that almost match; one
-  bouncy component in a crisp app; a group that appears all at once; a
-  crossfade that shows both states at once.
+  bouncy component in a crisp app; an occasionally seen group that appears all
+  at once; a crossfade that shows both states at once.

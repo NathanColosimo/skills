@@ -12,7 +12,7 @@ Much of the polish is motion, and its rules live elsewhere:
   feel. Read it for any polish or critique.
 - [../animate/RECIPES.md](../animate/RECIPES.md): code for press feedback,
   tooltips that skip the delay after the first, entry without JavaScript,
-  crossfade blur, `clip-path` effects, and drag to dismiss.
+  crossfade blur, `clip-path` effects, 3D depth, and drag to dismiss.
 
 ## Review format
 
@@ -36,32 +36,6 @@ component.
    tab is hidden. Fill the gaps between stacked toasts with
    pseudo-elements so the stack stays hovered. Capture the pointer during a drag.
 4. **Match motion to the personality.** A playful component can bounce. A
-   dashboard should be crisp and fast. Sonner is slightly slower than usual
-   and uses `ease` instead of `ease-out`, to feel calmer.
+   dashboard should be crisp and fast.
 5. **Make the docs interactive.** Let people try the component before they
    install it, with code they can copy.
-
-## Comparison slider
-
-Stack two images and clip the top one with `clip-path: inset(0 50% 0 0)`.
-Change the right inset as the user drags. No extra elements needed.
-
-## 3D depth
-
-`rotateX()`, `rotateY()`, and `transform-style: preserve-3d` give real depth
-in CSS: orbits, coin flips, cards with perspective. No JavaScript needed.
-
-```css
-.wrapper {
-  transform-style: preserve-3d;
-}
-
-@keyframes orbit {
-  from {
-    transform: translate(-50%, -50%) rotateY(0deg) translateZ(72px) rotateY(360deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotateY(360deg) translateZ(72px) rotateY(0deg);
-  }
-}
-```

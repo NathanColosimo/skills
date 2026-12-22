@@ -5,7 +5,7 @@ feels sluggish, starts from the wrong place, fires too often, or drops frames
 is a regression. Flag by default; approval is earned.
 
 This guide reviews motion only. Measure every animation in the diff against
-[STANDARDS.md](STANDARDS.md), including its "Flag on sight" table, and cite its
+[STANDARDS.md](STANDARDS.md), including its "Flag on sight" checklist, and cite its
 exact values. A violation is a finding. When unsure whether motion feels right,
 deleting it is often the best fix.
 

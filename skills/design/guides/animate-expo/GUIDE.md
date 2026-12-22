@@ -99,7 +99,8 @@ base packages.
   a tab pill or a progress bar fill. It's out of the layout flow, so nothing
   else re-lays out, and animating `width` keeps the corner radius that
   `scaleX` would stretch.
-- **Never start from `scale(0)`.** Use `scale(0.95)` with `opacity: 0`.
+- **Never start from `scale(0)`.** Start from `scale(0.9)` to `scale(0.97)`
+  with `opacity: 0`.
 - **Order matters in the `transform` array.** `[{ translateY }, { scale }]`
   scales after moving; reversed, the translation gets scaled too. Put
   translate first unless you want that.
@@ -107,7 +108,8 @@ base packages.
   every frame. Animate the opacity of a layer that already has the shadow.
 - **Never animate `BlurView` intensity.** On Android it redraws the blur every
   frame. Crossfade the opacity of a static `BlurView` instead.
-- **Percentages work in `translate`** here too: `translateY('100%')`.
+- **Percentages work in `translate`** and are relative to the element's own
+  size, so `translateY('100%')` moves a sheet by its own height.
 
 ## 5. Timing or spring
 
@@ -127,8 +129,8 @@ not mass, stiffness, and damping:
 Add bounce only when the gesture carried momentum. Overshoot on a menu that
 faded in feels wrong; on a card the user flicked, it feels right.
 
-**Easing,** for anything a finger isn't driving: `ease-in-out` for moving on
-screen, `linear` for constant motion, and `ease-out` for everything else. Never
+**Easing,** for anything a finger isn't driving: `ease-in-out` for moving or
+morphing on screen, `linear` for constant motion, and `ease-out` for everything else. Never
 `ease-in`: it starts slow, delaying the moment the user is watching.
 Reanimated's built-in curves are too weak, so use the `EASE_OUT`,
 `EASE_IN_OUT`, and `EASE_SHEET` constants in [RECIPES.md](RECIPES.md).
