@@ -50,9 +50,9 @@ out of budget is not approval.
 
 ## 3. Start reviewers
 
-In T3 Code, call `orchestrator_capabilities` once, then one `delegate_task`
-per reviewer (`role: "review"`, `mode: "async"`), with a new `clientRequestId`
-each round. Elsewhere, use the harness's subagent tool on the right model.
+In T3 Code, use one `delegate_task` per reviewer (`role: "review"`,
+`mode: "async"`), with a new `clientRequestId` each round. Elsewhere, use the
+harness's subagent tool on the right model.
 
 Don't edit the files under review while reviewers run. Wait for the completion
 notice; don't poll. A timeout, error, or empty reply is not approval.
@@ -66,11 +66,10 @@ Intent: <intent>  Out of scope: <scope>  Checks: <results>
 Diff: git diff <base> [-- <paths>]; also read untracked files from git status --short.
 Standards: read <abs path to the installed standards/SKILL.md> and review against it.
 Read the surrounding code. Find bugs, broken callers, and mismatches with the intent.
-Hold the change to its intent. Flag what leaves the change wrong or incomplete.
-Separate improvements (other paths, rare cases, small perf costs, extra
-compatibility) are nits.
-Every blocker or should about behavior needs a scenario: the steps a real user
-or caller takes, what they see, and how likely it is. Without one, it's a nit.
+Hold the change to its intent. Separate improvements (other paths, rare cases,
+small perf costs, extra compatibility) are nits.
+Use the severities in "Review output". A blocker or should about behavior needs
+a scenario that says what the user sees and how likely it is.
 Independently sketch a simpler way to meet the whole intent from the base.
 Name what you would reuse and what could disappear. If the current design
 is already simplest, name the requirement that rules out the alternative.

@@ -11,6 +11,9 @@ the description what it changes and how risky it is.
 If the user asked you to file or update the PR, post it. If they asked for a
 draft, show it to them first.
 
+In everything you post, separate what you verified from what you believe, and
+say what you didn't check.
+
 ## Public repos
 
 Check everything you post for secrets and private details. In a public repo
@@ -81,7 +84,6 @@ there are any.>
 - Leave out any section or line that would be empty.
 - Short sentences. Explain any term a newcomer wouldn't know. Say what a user
   saw, with numbers and error messages, not which functions changed.
-- Separate what you verified from what you believe.
 - **Type** names both when the PR does two related things ("security fix +
   refactor").
 - **Risk** rates what a bug in this change could break, not how sure you are.
@@ -164,8 +166,6 @@ The comment starts here.
 - Then the evidence: the code (`file:line` or a permalink), the check, the
   output, or the reproduction.
 - Keep it short. No thanks, no filler, no status updates.
-- Separate what you verified from what you judge, and say what you didn't
-  check.
 - A fix: "Fixed in `<sha>`: <what changed>." A decline: "Not changing this:
   <reason>", citing the code or the rule.
 - A question: the question first, then what you checked and the options, with

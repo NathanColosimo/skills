@@ -17,13 +17,11 @@ costs one message.
 
 ## 2. Research before you ask
 
-Facts are your job. Decisions are the user's. Never ask what you can look
-up.
-
-Go to the rawest source you can reach:
+Never ask the user for a fact you can look up. Go to the rawest source you can
+reach:
 
 - the code itself, and its history (`git log`, the PRs that shaped it);
-- a library's source, not just its docs. Clone it to `~/code/tmp`;
+- a library's source, not just its docs;
 - real data: logs, the database, a run of the thing;
 - prior art: how others solved the same shape of problem, and the expert
   words for it.
@@ -72,8 +70,6 @@ and stop.
 
 For a big plan, hand it to a fresh agent with no context and fix whatever
 confused it.
-
-Don't start building until the user says go.
 
 ## Reply
 

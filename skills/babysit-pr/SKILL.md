@@ -11,8 +11,8 @@ finding answered.
 ## Waiting
 
 Use one watcher per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere
-else. Never run both, and never write your own polling or `sleep` loop. Every
-watcher on a GitHub account shares one rate limit.
+else. Never run both, and never write your own polling or `sleep` loop: they
+all share one GitHub rate limit.
 
 When an event needs no action, end your turn without a message. Never post or
 say "still waiting".
@@ -20,18 +20,16 @@ say "still waiting".
 ### In T3 Code: `watch_pull_request`
 
 Handle the existing checks and comments first. Then call `watch_pull_request`
-and end your turn. T3 Code wakes you when a check fails, the required checks
-pass, someone comments or reviews, or the branch conflicts.
+and end your turn. T3 Code wakes you on a failed check, passed required
+checks, a comment or review, or a conflict. Check readiness yourself on every
+wake. Only the thread that owns the PR watches it, never a delegated child task.
 
-- **Only the thread that owns the PR watches it.** A delegated child task
-  never calls `watch_pull_request`.
-- **On a wake, check readiness yourself.**
-- **Unwatch before you stop** (ready, blocked, or asking the user a
-  question), with `unwatch_pull_request`. A watched thread stays in Working
-  and out of the user's inbox. A merge or close ends the watch by itself.
-- **"Stopped watching, could not read it"** usually means the rate limit is
-  used up. Run `gh api rate_limit --jq .resources.graphql`. If `remaining` is
-  near 0, wait for `reset` with one background command, then watch again.
+Call `unwatch_pull_request` before you stop (ready, blocked, or asking the
+user a question), or the thread stays out of the user's inbox.
+
+"Stopped watching, could not read it" usually means the rate limit is used up.
+Run `gh api rate_limit --jq .resources.graphql`. If `remaining` is near 0,
+wait for `reset` with one background command, then watch again.
 
 ### Everywhere else: `pr-wait`
 
@@ -67,19 +65,13 @@ and its checks with `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
 
 ## Findings
 
-Act only on checks and comments newer than the latest push. Check every bot
-finding against the code before you change anything.
+Act only on checks and comments newer than the latest push.
 
-- **Real finding or CI failure:** fix it. Prefer the fix that deletes or
-  narrows code. Tell a failure in the repo apart from an infrastructure flake.
-- **Wrong, or not worth doing:** reply with a written reason and resolve the
-  thread. Decline anything that would break `standards`, such as a shim or a
-  branch for a case that can't happen, and cite the rule.
-- **Not needed for the user's goal:** decline it and list it as a follow-up.
-  Bots grow a PR one cheap-looking fix at a time: unneeded tests, guards for
-  edge cases that don't matter, extra compatibility, small performance costs.
-
-Write every reply with `pr-writing`.
+- **CI failure:** tell a failure in the repo apart from an infrastructure
+  flake, and fix the real ones.
+- **Bot finding:** judge it by "Answer findings" in
+  [review-loop](../review-loop/SKILL.md). Fix it or decline it, reply with
+  `pr-writing`, then resolve the thread.
 
 ## Base branch
 
