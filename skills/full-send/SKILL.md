@@ -57,7 +57,7 @@ All of these are true on the latest commit:
   written reason. A bot asking for "human review" doesn't block when you have
   high confidence in the change.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it
+- The branch is up to date with the PR's base branch, and GitHub reports it
   mergeable.
 
 ## Asking the user
