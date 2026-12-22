@@ -77,4 +77,5 @@ Lead with MODERNIZE, REWORK, or CLOSE and the reason. Then:
 - the rebase and push result, and the checks you ran;
 - what's left to decide or do, with the PR link.
 
-Say what you couldn't verify. Don't post a PR comment unless the user asked for one.
+Separate what you saw from what you judge, and say what you couldn't verify.
+Don't post a PR comment unless the user asked for one.

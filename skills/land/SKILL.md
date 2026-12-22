@@ -104,8 +104,8 @@ Most landings don't need one. Run [retro](../retro/SKILL.md) only when the
 session hit something a change to the environment would prevent next time: a
 mistake a check could have caught, a missing or wrong instruction, a
 correction from the user, CI or merge failures, a production problem, or a
-slow step. A big diff or several review rounds isn't a reason. Report at most
-three findings.
+step that was slow every time. A big diff or several review rounds isn't a
+reason. Report at most three findings.
 
 ## Report
 

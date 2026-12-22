@@ -54,8 +54,8 @@ In T3 Code, use one `delegate_task` per reviewer (`role: "review"`,
 `mode: "async"`), with a new `clientRequestId` each round. Elsewhere, use the
 harness's subagent tool on the right model.
 
-Don't edit the files under review while reviewers run. A timeout, error, or
-empty reply is not approval.
+Don't edit the files under review while reviewers run. Wait for the completion
+notice; don't poll. A timeout, error, or empty reply is not approval.
 
 Round 1 brief (delegates get no history):
 

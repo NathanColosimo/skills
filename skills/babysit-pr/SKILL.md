@@ -22,7 +22,7 @@ say "still waiting".
 Handle the existing checks and comments first. Then call `watch_pull_request`
 and end your turn. T3 Code wakes you on a failed check, passed required
 checks, a comment or review, or a conflict. Check readiness yourself on every
-wake. A delegated child task never watches.
+wake. Only the thread that owns the PR watches it, never a delegated child task.
 
 Call `unwatch_pull_request` before you stop (ready, blocked, or asking the
 user a question), or the thread stays out of the user's inbox.
@@ -65,14 +65,13 @@ and its checks with `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
 
 ## Findings
 
-Act only on checks and comments newer than the latest push. Tell a failure in
-the repo apart from an infrastructure flake.
+Act only on checks and comments newer than the latest push.
 
-Judge each bot finding by "Answer findings" in
-[review-loop](../review-loop/SKILL.md): fix the real ones, decline the rest.
-Bots grow a PR one cheap-looking fix at a time, so decline what the user's goal
-doesn't need. Reply to each with `pr-writing`, giving the reason for a
-decline, then resolve the thread.
+- **CI failure:** tell a failure in the repo apart from an infrastructure
+  flake, and fix the real ones.
+- **Bot finding:** judge it by "Answer findings" in
+  [review-loop](../review-loop/SKILL.md). Fix it or decline it, reply with
+  `pr-writing`, then resolve the thread.
 
 ## Base branch
 
