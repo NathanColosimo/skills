@@ -63,7 +63,7 @@ For MODERNIZE:
    the choice.
 4. Compare before and after with `git range-diff`, and read the final diff. No
    intended behavior disappeared, and nothing already landed came back.
-5. Run the checks for the touched area. Tell new failures apart from
+5. Run the checks for the touched area. Tell real failures apart from
    pre-existing and infrastructure ones.
 6. Push with `--force-with-lease` against the head SHA you recorded. If the
    lease fails, fetch and reassess.
