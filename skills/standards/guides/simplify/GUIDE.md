@@ -9,14 +9,12 @@ can't happen goes.
 
 ## 1. Name the impact
 
-Before touching code, write one sentence for each problem the change fixes:
-
-- who hits it: which user, on which screen, device, or job;
-- what they see: the wrong result, the stuck spinner, the lost edit;
-- how often: every visit, on startup, only under a race between two writes.
+Before touching code, write the sentence from `standards` section 0 for each
+problem the change fixes: who hits it (which user, screen, device, or job),
+what they see, and how often.
 
 Keep every real case in scope, including those found during review. Drop
-hypothetical cases and code that only serves them (`standards` section 2).
+hypothetical cases and code that only serves them.
 
 ## 2. Prove each case
 

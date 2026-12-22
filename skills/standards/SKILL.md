@@ -5,9 +5,6 @@ description: Code quality standards for writing, simplifying, reviewing, testing
 
 # Standards
 
-These rules apply to every change. Use judgment, and think about each one in
-context.
-
 The repo's own conventions, lint config, and instruction files come first.
 Where they conflict with this skill, the repo wins. If the repo has its own
 skills (in `.claude/skills`, `.agents/skills`, or `skills/`), read the ones
@@ -19,26 +16,16 @@ Every change has two goals, and the second matters as much as the first:
 2. Leave the codebase clean: easy to understand, easy to build on, with fewer
    places for bugs to hide.
 
-A change that meets the first goal by hurting the second is not done.
-
-There are three modes. Each is scoped to the diff and the code it touches.
-Unrelated code is a follow-up.
-
-- **Writing:** follow the rules while you make the change.
-- **Simplify pass:** once the change works, follow `guides/simplify/GUIDE.md`
-  on the diff.
-- **Review:** check a diff against the rules and report findings. See "Review
-  output".
-
-## Guides
-
-Read the guide in full before you start. These rules still apply inside it.
+Use judgment. Stay within the diff and the code it touches; unrelated code is a
+follow-up. Follow the rules below while you write. For these tasks, also read
+the guide in full first:
 
 | Task | Guide |
 | --- | --- |
+| Simplify a change: every change, once it works | `guides/simplify/GUIDE.md` |
 | Build a feature or fix a bug test-first | `guides/tdd/GUIDE.md` |
 | Diagnose a hard bug, a failure, or a performance regression | `guides/diagnosing-bugs/GUIDE.md` |
-| Simplify a change or PR until it's as small as it can be | `guides/simplify/GUIDE.md` |
+| Review a diff or PR | "Review output" below |
 
 ## 0. Start from what a user would see
 
@@ -67,8 +54,7 @@ to fix each one.
 - **Handle the cases that can really happen,** especially one that would turn
   into a bug later. Don't write code for cases that can't happen or are very
   unlikely. When you leave one out on purpose, know why.
-- **Prefer deleting or narrowing code over adding it.** A fix that removes
-  lines is usually the right one.
+- **Prefer deleting or narrowing code over adding it.**
 - **Scale to the real deployment.** Check who actually runs the code. If one
   person uses it, or every client ships together, there is no backward
   compatibility to keep. Handle the concurrency real callers create, not every
@@ -113,8 +99,7 @@ When a change makes something unnecessary, delete it in the same change.
   Don't keep the old name as a wrapper, alias, re-export, or deprecated
   overload.
 - **No do-nothing code.** Delete identity functions, pass-through wrappers,
-  empty handlers, and helpers that only forward their arguments. "Callers
-  still use it" is a reason to update the callers.
+  empty handlers, and helpers that only forward their arguments.
 - **No speculative generality.** No extension points, options, or config for
   things that don't vary.
 - **Delete branches that can no longer happen:** a removed platform, a retired
@@ -160,9 +145,8 @@ follow-up.
   explicit functions that share the common parts. Ordinary data arguments (an
   ID, a limit, `disabled`) are fine.
 - **Fewer layers.** A module with one caller and no concept of its own belongs
-  in that caller. Don't add an abstraction until a second real use exists.
-- **Keep abstractions that name a real concept** callers rely on. Fold a layer
-  in only when it adds nothing.
+  in that caller. Don't add an abstraction until a second real use exists. Keep
+  the ones that name a real concept callers rely on.
 - **One way to do a thing.** Extend or replace the existing path. Don't add a
   second one next to it.
 
@@ -284,12 +268,13 @@ The type system should make invalid states fail to compile.
 A test should fail when behavior regresses, and only then.
 
 - **Remove tests that restate the code** (a lookup table, a mapping, a mock
-  that replays the implementation) and tests that can't fail.
-- **Tie tests to behavior, not internals.** A refactor that keeps behavior
-  should not break a test.
-- **Use real dependencies when you can run them:** a real database, a local
-  emulator, the real runtime. Mock only third-party services with no test
-  environment.
+  that replays the implementation, an expected value computed the way the code
+  computes it) and tests that can't fail. Expect a literal you know is right.
+- **Tie tests to behavior, not internals.** Test through the public interface.
+  A refactor that keeps behavior should not break a test.
+- **Use real dependencies when you can run them:** your own modules always, a
+  real database, a local emulator, the real runtime. Mock only third-party
+  services with no test environment, and time and randomness.
 - **Avoid sleeps.** Wait for a condition or control the clock. To test a
   loading or error state, hold the request open and release it when the test
   is ready. If a sleep is the only option, keep it short and say why.

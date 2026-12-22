@@ -12,8 +12,7 @@ say so and ask the user.
 ## 1. Build a feedback loop
 
 Most of the work is here. With a fast command that fails on this exact bug,
-finding the cause is mechanical. Without one, reading code just produces
-guesses.
+finding the cause is mechanical. Without one, you're guessing.
 
 Ways to build one, roughly in order of preference:
 
@@ -61,12 +60,9 @@ and that is:
 
 ## 2. Reproduce and shrink
 
-Run the loop and watch it fail. Check that:
-
-- it fails the way the user described, not with some nearby different bug;
-- it fails on every run, or at a steady rate for a flaky bug;
-- you've recorded the exact symptom (error, wrong output, timing), so you can
-  confirm the fix later.
+Run the loop and watch it fail the way the user described, not with some
+nearby different bug. Record the exact symptom (error, wrong output, timing),
+so you can confirm the fix later.
 
 Then shrink it. Remove inputs, callers, config, data, and steps one at a
 time, re-running after each cut. Keep only what the failure needs. You're done
