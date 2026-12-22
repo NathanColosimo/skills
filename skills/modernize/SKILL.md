@@ -63,7 +63,7 @@ For MODERNIZE:
    the choice.
 4. Compare before and after with `git range-diff`, and read the final diff. No
    intended behavior disappeared, and nothing already landed came back.
-5. Run the checks for the touched area. Tell real failures apart from
+5. Run the checks for the touched area. Tell new failures apart from
    pre-existing and infrastructure ones.
 6. Push with `--force-with-lease` against the head SHA you recorded. If the
    lease fails, fetch and reassess.
@@ -77,5 +77,4 @@ Lead with MODERNIZE, REWORK, or CLOSE and the reason. Then:
 - the rebase and push result, and the checks you ran;
 - what's left to decide or do, with the PR link.
 
-Separate what you saw from what you judge, and say what you couldn't verify.
-Don't post a PR comment unless the user asked for one.
+Say what you couldn't verify. Don't post a PR comment unless the user asked for one.

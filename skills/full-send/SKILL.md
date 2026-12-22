@@ -25,9 +25,7 @@ It gives you permission to:
 1. **Finish the change,** following `standards`. Branch first if you're on
    the default branch.
 2. **Prove it.** See "Proof".
-3. **Simplify and get review** with `review-loop`, using its default
-   reviewers unless the user named others. It runs the `standards` simplify
-   guide before the first round and after the last.
+3. **Simplify and get review** with `review-loop`.
 4. **Rebase** onto the latest base and re-run the checks. Redo the proof for
    any behavior that simplifying, review, or the rebase changed.
 5. **File the PR** with `pr-writing`.
@@ -37,22 +35,17 @@ It gives you permission to:
 8. **Report** using `land`'s report sections. Put your proof and each
    decision you made for the user under **Landing**.
 
-Don't end your turn while checks or bots are pending. Nobody will prompt you
-again, so wait with `babysit-pr`'s watcher.
+Nobody will prompt you again, so never stop while checks or bots are pending.
+Wait the way `babysit-pr` says.
 
 ## Proof
 
-Proof is evidence you saw yourself in this session: command output, a
-reproduction, a screenshot. Use the most direct proof the change allows:
+"Tests and proof" in `standards` says what counts as proof and when to add a
+test. Use the most direct proof the change allows:
 
 - Reproduce the failure, apply the fix, and watch the same reproduction pass.
 - Run the checks CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when nothing covers the
-  behavior and the repo has a test setup.
-- For UI and runtime behavior, run the app and look. Green mocked tests don't
-  prove the user experience works.
-
-If you can't find a way to prove a change, ask the user.
+- For UI and runtime behavior, run the app and look.
 
 ## Merge gate
 
@@ -64,8 +57,7 @@ All of these are true on the latest commit:
   written reason. A bot asking for "human review" doesn't block when you have
   high confidence in the change.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it
-  mergeable.
+- The branch is up to date with its base, and GitHub reports it mergeable.
 
 ## Asking the user
 

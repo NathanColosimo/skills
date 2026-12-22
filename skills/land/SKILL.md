@@ -5,10 +5,9 @@ description: Land a finished PR. Merge it (through the merge queue if the repo h
 
 # Land
 
-The user wants to come back and find the change merged, deployed, working in
-production, and every leftover chore done. They are not watching, so keep
-going until the work is finished or you hit something you can't fix with
-confidence.
+The user isn't watching. They want to come back and find the change merged,
+deployed, working in production, and every leftover chore done. Keep going
+until then, or until you hit something you can't fix with confidence.
 
 A "land" request gives you permission to:
 
@@ -78,11 +77,10 @@ If the deploy fails or production looks worse:
    `diagnosing-bugs` guide in `standards` and opens a fix PR. It doesn't
    merge.
 3. **Decide what to do now.** If the user already said to revert or roll
-   back in this case, do it. Otherwise ask with the harness's question tool,
-   and don't revert or roll back until they answer. Give the options with
-   your recommendation first: revert the merge, roll back the deploy, wait
-   for the fix, or accept it. Say who is affected and how fast each option
-   takes effect.
+   back in this case, do it. Otherwise ask the way `full-send` says, and
+   don't revert or roll back until they answer. The options: revert the
+   merge, roll back the deploy, wait for the fix, or accept it. Say who is
+   affected and how fast each option takes effect.
 
 ## 5. Finish the chores
 
@@ -100,26 +98,23 @@ issues for what the user would otherwise still have to do:
   for.
 - **Cleanup:** delete the merged branch if the repo doesn't.
 
-Write every comment with `pr-writing`.
-
 ## 6. Retro
 
 Most landings don't need one. Run [retro](../retro/SKILL.md) only when the
 session hit something a change to the environment would prevent next time: a
 mistake a check could have caught, a missing or wrong instruction, a
 correction from the user, CI or merge failures, a production problem, or a
-step that was slow every time. A big diff or several review rounds isn't a
-reason. Report at most three findings.
+slow step. A big diff or several review rounds isn't a reason. Report at most
+three findings.
 
 ## Report
 
-Use your usual report sections. The main one is **Landing**:
+Use your usual report sections, with **Landing** as the main one:
 
-- **Summary** says which it is: landed and healthy, landed with a problem, or
-  not landed.
-- **Status** has the PR link, the merge commit, what deployed, and how far the
+- **Summary:** landed and healthy, landed with a problem, or not landed.
+- **Status:** the PR link, the merge commit, what deployed, and how far the
   production check got.
-- **Landing** has the fixes it took to merge, what you checked in production
-  with the numbers, and what you closed, commented on, and filed, with links.
-- **Retro** appears only when you ran one. Which retro fixes to make goes
-  under **Needs you**.
+- **Landing:** the fixes it took to merge, what you checked in production with
+  the numbers, and what you closed, commented on, and filed, with links.
+- **Retro,** only when you ran one. Which fixes to make goes under **Needs
+  you**.

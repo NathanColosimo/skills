@@ -5,23 +5,21 @@ work; see [Attribution](#attribution) at the end.
 
 | Skill | Say | What it does |
 |---|---|---|
-| `standards` | (automatic) | Code quality rules for writing, simplifying, reviewing, testing, and debugging code. Every other skill applies it. Includes the `tdd`, `diagnosing-bugs`, and `simplify` guides. |
-| `design` | (automatic) | UI design, polish, motion, and landing pages. Routes to the guides in `skills/design/guides`. |
+| `standards` | (automatic) | Code quality rules, with guides for TDD, diagnosing bugs, and simplifying. |
+| `design` | (automatic) | UI design, polish, motion, and landing pages. Routes to its guides. |
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for me to merge. |
-| `land` | "land" | Merges a finished PR (through the merge queue if there is one), watches the deploy and production, closes related issues and PRs, and runs a retro only when something is worth fixing. |
-| `review-loop` | "review loop", "astra loop", "council" | Challenges the design, checks fixes with other models, and simplifies the whole diff again after review. |
-| `pr-writing` | "file a PR" (and automatic for comments) | Writes branch names, PR titles, descriptions, and comments. Titles say the purpose, descriptions open with In short, type, and risk, and private details stay out of public repos. |
+| `land` | "land" | Merges a finished PR, watches the deploy and production, and does the leftover chores. |
+| `review-loop` | "review loop", "astra loop", "council" | Has other models review the change, answers their findings, and simplifies the result. |
+| `pr-writing` | "file a PR" (and automatic for comments) | Writes branch names, PR titles, descriptions, and comments. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots until it's ready, and fixes real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides whether it should still exist. |
-| `stacked-prs` | "stacked PRs", "stack" | Creates, restacks, and merges GitHub's native stacked PRs with `gh stack`. Restacks after squash merges. |
+| `stacked-prs` | "stacked PRs", "stack" | Creates, restacks, and merges GitHub's native stacked PRs with `gh stack`. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or thread, and keeps their credit. |
-| `grilling` | "grill me" | Questions me about a plan in rounds, with a recommended answer for each, until we agree on every decision. |
-| `find-the-hill` | "find the hill" | Turns a fuzzy task into a goal an agent can hill-climb on its own: a score to push and a check it can't game. Ends with a prompt to send. |
-| `lay-out-options` | "lay out options" | Researches a problem, lays out two or three real options with a recommendation, and writes a plan once I pick one. Changes nothing until then. |
-| `retro` | `/retro` | Reviews a session and suggests changes to checks, instructions, skills, and tools that would make future sessions better. `land` uses it for its retro. |
-
-The [review loop](skills/review-loop/SKILL.md) uses GPT-6.3 Astra at high reasoning. Council adds Claude Opus 5.6 at high reasoning.
+| `grilling` | "grill me" | Questions me about a plan in rounds until we agree on every decision. |
+| `find-the-hill` | "find the hill" | Turns a fuzzy task into a score an agent can climb on its own, and writes the prompt. |
+| `lay-out-options` | "lay out options" | Researches a problem, recommends one of a few real options, and plans the one I pick. |
+| `retro` | `/retro` | Reviews a session and suggests changes that would make future ones better. |
 
 ## Guides
 
@@ -55,6 +53,9 @@ npx skills update -g -y
 ```
 
 Edit this repo, not the installed copies. An update overwrites those.
+
+Each rule has one home. When a skill needs a rule that another one owns, it
+points there instead of repeating it.
 
 ## Requirements
 
