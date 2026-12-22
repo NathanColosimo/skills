@@ -3,7 +3,7 @@
 Starting points for the most common cases. Start from the recipe and adapt it.
 
 The curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens
-defined in [GUIDE.md](GUIDE.md).
+defined in [../review-animations/STANDARDS.md](../review-animations/STANDARDS.md).
 
 
 ## Button press
@@ -261,12 +261,7 @@ if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
 element.style.transform = `translateY(${distance}px)`;
 ```
 
-Get these four details right:
-
-- **Capture the pointer** once the drag starts, so it continues when the pointer leaves the element.
-- **Ignore extra touches:** `if (isDragging) return` on new touch points, or switching fingers mid-drag makes the element jump.
-- **Dampen past the edge:** dragging beyond a natural boundary moves the element less the further it goes.
-- **Resist instead of stopping:** allow the over-drag with rising resistance rather than blocking it.
+Capture the pointer, ignore extra touches, and resist past the edge, as in "Gestures and drag" in [STANDARDS.md](../review-animations/STANDARDS.md).
 
 Settle with a spring, so an interrupted drag keeps its velocity:
 

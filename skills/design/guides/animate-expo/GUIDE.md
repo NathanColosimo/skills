@@ -34,11 +34,11 @@ one line and write the code.
   gesture without crossing to the JS thread, and `useNativeDriver` only allows
   transform and opacity. Reanimated worklets run on the UI thread and keep
   running while JS is busy.
-- **Use the values in this guide.** Curves and spring configs come from the
-  tables below.
+- **Use the values in this guide.** Never make up a curve or spring config.
 - **Ship reduced motion with the animation,** not later.
-- **Judge feel on a release build, on the slowest device you support.**
-  Nothing else counts as checked.
+- **Judge feel on a release build, on the slowest device you support.** Expo Go,
+  the simulator, and dev builds don't count: a dev build's JS thread is slow
+  enough to hide the problems you're looking for.
 
 ## 1. Should it animate at all?
 
@@ -87,17 +87,8 @@ press scale is a CSS transition; a drag is a shared value. A worklet for a
 two-state toggle is overkill.
 
 Install packages with `npx expo install <package>`. It picks the version that
-matches the project's SDK, which `npm install` doesn't.
-
-| Need | Package |
-| --- | --- |
-| Animation | `react-native-reanimated` and `react-native-worklets` |
-| Gestures | `react-native-gesture-handler` |
-| Navigation, sheets, native tabs, menus | `expo-router` |
-| Haptics | `expo-haptics` |
-| UI that follows the keyboard | `react-native-keyboard-controller` (needs `KeyboardProvider` at the root; see the keyboard recipe) |
-| Illustration, celebration | `lottie-react-native` |
-| Very large animated scenes, custom drawing | `@shopify/react-native-skia` |
+matches the project's SDK, which `npm install` doesn't. RECIPES.md lists the
+base packages.
 
 ## 4. Pick the properties
 
@@ -108,8 +99,7 @@ matches the project's SDK, which `npm install` doesn't.
   a tab pill or a progress bar fill. It's out of the layout flow, so nothing
   else re-lays out, and animating `width` keeps the corner radius that
   `scaleX` would stretch.
-- **Never start from `scale(0)`.** Start from `scale(0.9)` to `scale(0.97)`
-  with `opacity: 0`.
+- **Never start from `scale(0)`.** Use `scale(0.95)` with `opacity: 0`.
 - **Order matters in the `transform` array.** `[{ translateY }, { scale }]`
   scales after moving; reversed, the translation gets scaled too. Put
   translate first unless you want that.
@@ -117,9 +107,7 @@ matches the project's SDK, which `npm install` doesn't.
   every frame. Animate the opacity of a layer that already has the shadow.
 - **Never animate `BlurView` intensity.** On Android it redraws the blur every
   frame. Crossfade the opacity of a static `BlurView` instead.
-- **Percentages work in `translate`** and are relative to the element's own
-  size, so `translateY('100%')` moves a sheet by its own height whatever its
-  content.
+- **Percentages work in `translate`** here too: `translateY('100%')`.
 
 ## 5. Timing or spring
 
@@ -139,25 +127,11 @@ not mass, stiffness, and damping:
 Add bounce only when the gesture carried momentum. Overshoot on a menu that
 faded in feels wrong; on a card the user flicked, it feels right.
 
-**Easing,** for anything a finger isn't driving:
-
-| Situation | Easing |
-| --- | --- |
-| Entering or exiting | `ease-out` |
-| Moving or morphing on screen | `ease-in-out` |
-| Constant motion (progress, marquee) | `linear` |
-| Anything else | `ease-out` |
-
-**Never use `ease-in` on UI.** It starts slow, delaying the moment the user is
-watching. Reanimated's built-in curves are as weak as CSS's. Use these:
-
-```js
-import { Easing } from 'react-native-reanimated';
-
-const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);      // strong ease-out for UI
-const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);  // on-screen movement
-const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS sheet curve
-```
+**Easing,** for anything a finger isn't driving: `ease-in-out` for moving on
+screen, `linear` for constant motion, and `ease-out` for everything else. Never
+`ease-in`: it starts slow, delaying the moment the user is watching.
+Reanimated's built-in curves are too weak, so use the `EASE_OUT`,
+`EASE_IN_OUT`, and `EASE_SHEET` constants in [RECIPES.md](RECIPES.md).
 
 **Duration:**
 
@@ -248,9 +222,9 @@ const y = useSharedValue(reduced ? 0 : SHEET_HEIGHT);
 withSpring(0, { duration: 300, dampingRatio: 0.8, reduceMotion: ReduceMotion.System });
 ```
 
-Reduced motion means fewer and gentler animations, not none. Keep opacity and
-color changes that explain a state change; drop movement, scale, parallax, and
-overshoot. Screen transitions become `animation: 'fade'`.
+Reduced motion means gentler, not none. Keep opacity and color changes that
+explain a state change; drop movement, scale, parallax, and overshoot. Screen
+transitions become `animation: 'fade'`.
 
 Text scales. `allowFontScaling` is on by default, so a height measured at the
 default text size is wrong at 200%. Never animate to a fixed height: measure
@@ -260,17 +234,13 @@ with `onLayout`, or animate a transform.
 
 Check these first when an animation doesn't run:
 
-- Install through Expo so versions match the SDK:
-  `npx expo install react-native-reanimated react-native-worklets`. In an Expo
-  project, `babel-preset-expo` adds the worklets Babel plugin for you. A bare
-  React Native project without that preset adds the plugin by hand, and it
-  must be last in the list. A missing or misplaced plugin throws
+- In an Expo project, `babel-preset-expo` adds the worklets Babel plugin for
+  you. A bare React Native project without that preset adds the plugin by hand,
+  and it must be last in the list. A missing or misplaced plugin throws
   `Failed to create a worklet` at runtime.
 - `GestureHandlerRootView` must wrap the app, or gestures do nothing and no
   error appears.
 - Reanimated 4 requires the New Architecture.
-- Expo Go is not for judging performance. Use a release build; a dev build's
-  JS thread is slow enough to hide the problems you're looking for.
 
 ## 120fps
 
@@ -292,27 +262,9 @@ drag-to-dismiss sheet, swipe to delete, a collapsing header, list entrances,
 keyboard-synced UI, a tab indicator, screen transitions, toasts, and firing
 once at a threshold. When the request matches one, start from the recipe.
 
-## Never ship
-
-| Never | Instead |
-| --- | --- |
-| `PanResponder` | `Gesture.Pan()` from gesture-handler |
-| `setState` in a gesture or scroll handler | A shared value with `useAnimatedStyle` |
-| `runOnJS` (deprecated in Reanimated 4) | `scheduleOnRN` from `react-native-worklets` |
-| `scheduleOnRN` on every frame | `onEnd`, or `useAnimatedReaction` at a threshold |
-| Reading or writing a shared value during render | `.get()` / `.set()` in worklets, handlers, and effects |
-| Core `Animated` for anything a finger touches | Reanimated |
-| Animating `height`, `width`, `margin`, `flex`, or `top` | `transform` and `opacity` (absolute, childless elements excepted) |
-| Animating `BlurView` intensity or Android `elevation` | Crossfade a static layer |
-| `entering` on a row in a virtualized list | Animate the container, or use `itemLayoutAnimation` |
-| A screen transition rebuilt in JS | The native stack's `animation` option |
-| Sliding between tabs | `animation: 'none'` |
-| `Easing.in(...)` on a UI element | `Easing.bezier(0.23, 1, 0.32, 1)` |
-| A `scale(0)` entrance | `scale(0.95)` with `opacity: 0` |
-| Dismissing on distance only | Velocity or distance, so a flick is enough |
-| A hard stop at a boundary | Rubber-band resistance |
-| A haptic per frame, or as the only feedback | One per commit, always with a visual |
-| Judging feel in Expo Go or the simulator | A release build on the slowest supported device |
+Before you finish, check the result against every rule above. Three more live
+in the recipes: never put `entering` on a row in a virtualized list, dismiss on
+velocity as well as distance, and resist at a boundary instead of stopping hard.
 
 ## What to report
 

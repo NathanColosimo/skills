@@ -12,8 +12,8 @@ once, for example `frontend-design` with `animate`.
 Paths below are relative to this skill's folder. Each guide lives in
 `guides/<name>/GUIDE.md`, and the files it mentions sit next to it. When a
 guide points to another guide by name, read `guides/<that name>/GUIDE.md`.
-The animation values all guides share (frequency, easing, durations, springs)
-are in `guides/review-animations/STANDARDS.md`.
+The animation rules, values, and checklist all guides share are in
+`guides/review-animations/STANDARDS.md`.
 
 The project's own design system, tokens, and components come first.
 
@@ -33,8 +33,7 @@ The project's own design system, tokens, and components come first.
 - **Loading looks like the loaded layout.** The pending state uses the same
   frame, alignment, and markers as the content, so nothing jumps when data
   arrives. Don't show fake data or enabled actions before it does.
-- **Keep content on screen during a refresh,** including after a refresh
-  fails. Show the error next to it.
+- **Keep content on screen during a refresh,** including after one fails.
 - **Progress shows on the trigger.** The button that started an action shows
   its progress ("Save" → "Saving…") and keeps its size. Don't add a separate
   "Saving…" row.

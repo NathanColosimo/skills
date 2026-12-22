@@ -6,10 +6,7 @@ report what broke. This guide finds breaks. For visual critique, use the
 `emil-design-eng` guide. For motion, use the `review-animations` guide.
 
 Demo data is usually picked, without anyone noticing, to make the design look
-good: names that fit on one line, counts that never need a separator, every
-optional field filled in. The UI was designed against "Jane Doe,
-jane@acme.com, 12 members". Production has Aleksandra Wiśniewska-Kowalczyk, an
-intern called Jo, and a workspace with 1,284 members. Undo the demo data's
+good: names that fit on one line, every optional field filled in. Undo those
 choices one field at a time.
 
 Two mistakes to avoid, the first one worse:
@@ -168,8 +165,7 @@ environment above is checked, and every break has a cause and a fix.
 
 ## 5. Report and stop
 
-Report in the format below, leave the toggle running, and stop. The user flips
-the toggle, looks, and decides.
+Report in the format below, leave the toggle running, and stop.
 
 ## 6. Fix on request
 
