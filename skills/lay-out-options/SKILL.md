@@ -8,6 +8,10 @@ description: Research a problem, lay out real options with a recommendation, and
 Find out what's true, show the real choices, and recommend one. Don't change
 code or settings until the user says go. They decide; you do the legwork.
 
+For UI patterns, use the [UI research guide](../design/guides/ui-research/GUIDE.md)
+for step 2. If the user wants just a UI recommendation or handoff, follow
+that guide alone.
+
 ## 1. Restate it
 
 Say the goal in your own words, in one or two sentences, before anything

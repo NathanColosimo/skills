@@ -183,8 +183,7 @@ The type system should make invalid states fail to compile.
   exhaustively, so a new error fails to compile. Wrap code that can throw so
   its failure gets a type. Only real bugs stay untyped.
 - **Identify errors by a stable code** (a `_tag` or `code`), never by message
-  text. Don't collapse them into one "Something went wrong": the user needs to
-  know what failed and what to do.
+  text. Preserve distinctions that change how the caller can recover.
 - **No escape hatches** (`any`, `as`, `!`, `@ts-ignore`) without a comment
   saying why the type system can't express it.
 - **Pass an object** instead of several positional arguments of the same type,
@@ -219,6 +218,9 @@ The type system should make invalid states fail to compile.
 
 ## 11. React and UI code
 
+For UI state logic, use only the [screen rules](../design/SKILL.md#rules-for-every-screen)
+from `design`. Follow its guides when the task also calls for design work.
+
 - **Don't manage promise state by hand.** No `setLoading(true)`, `await`,
   `setError()` sequences in a component or hook. Use the query library
   (`useQuery`, `useMutation`) or `useTransition`, and read their state.
@@ -238,12 +240,14 @@ The type system should make invalid states fail to compile.
 - **In review, every new `useEffect` is a should.** Name which case above it
   is and give the replacement. The only exception is an effect that syncs with
   something outside React and cleans up.
-- **Check for data before checking status.** If data exists, show it, even
-  while refetching or after a refresh fails, with the error next to it. Show a
-  skeleton only on the first load.
-- **Empty is not loading.** An empty list is a successful result and gets the
-  empty state. A query that hasn't started (missing input, disabled) isn't
-  loading either.
+- **Check for a result before checking status.** For the current query,
+  `0`, `false`, and `[]` are valid results. Distinguish a disabled query
+  waiting for input from a request in flight.
+- **Use the operation's actual result.** Distinguish accepted from completed.
+  After partial success, retry only the failed writes.
+- **Check summaries against the underlying data.** After filtering, verify
+  that totals cover the stated range, including rows beyond the current page.
+  For rates, check the denominator and round once from the raw counts.
 - **No mode booleans that choose whole trees** (`isNewChat`, `isNative`).
   Compose explicit trees from shared parts. Booleans that describe state
   (`disabled`, `selected`) are fine.

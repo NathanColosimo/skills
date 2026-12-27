@@ -1,4 +1,4 @@
 interface:
   display_name: "Lay out options"
-  short_description: "Research a problem, compare real options, recommend one, then plan"
+  short_description: "Research options, recommend one, and plan the work"
   default_prompt: "Use $lay-out-options to research this and lay out the options with a recommendation."

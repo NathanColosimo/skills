@@ -1,27 +1,17 @@
 # Design engineering
 
-UI polish and component design, from Emil Kowalski's approach. Most of these
-details go unnoticed one at a time. Together they decide whether an interface
-feels right. When a feature works exactly the way someone assumes it will, they
-move on without thinking about it. That's the goal.
+Try the interaction twice in a row. Look for a moving target, a lost
+selection, or a delay that felt fine on the first try. For motion, read the
+[animation standards](../review-animations/STANDARDS.md). The
+[web recipes](../animate/RECIPES.md) cover press feedback, tooltips, entry,
+crossfades, reveals, 3D depth, and drag to dismiss.
 
-Much of the polish is motion, and its rules live elsewhere:
-
-- [../review-animations/STANDARDS.md](../review-animations/STANDARDS.md): when
-  to animate, every value, the "Flag on sight" checklist, and how to check the
-  feel. Read it for any polish or critique.
-- [../animate/RECIPES.md](../animate/RECIPES.md): code for press feedback,
-  tooltips that skip the delay after the first, entry without JavaScript,
-  crossfade blur, `clip-path` effects, 3D depth, and drag to dismiss.
-
-## Review format
-
-When reviewing UI code, report findings as one markdown table, one row per
-issue. Don't use separate "Before:" and "After:" lines.
+For a standalone design critique, put the most disruptive issue first.
+Use one row per issue.
 
 | Before | After | Why |
 | --- | --- | --- |
-| No `:active` state on a button | `transform: scale(0.97)` on `:active` | Buttons should respond to a press |
+| A menu closes as the pointer crosses a gap | Extend the hover area across the gap | The pointer can reach the submenu |
 
 ## Building components people love
 
