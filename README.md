@@ -6,7 +6,7 @@ work; see [Attribution](#attribution) at the end.
 | Skill | Say | What it does |
 |---|---|---|
 | `standards` | (automatic) | Code quality rules, with guides for TDD, diagnosing bugs, and simplifying. |
-| `design` | (automatic) | UI design, polish, motion, and landing pages. Routes to its guides. |
+| `design` | (automatic) | UI research and design, web and product copywriting, component polish, and motion. |
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for me to merge. |
 | `land` | "land" | Merges a finished PR, watches the deploy and production, and does the leftover chores. |
@@ -28,9 +28,13 @@ they don't show up as skills of their own. They're my own edited copies of
 other people's skills, trimmed and rewritten. They don't sync from upstream,
 and each keeps its original license.
 
-`design` uses [taste-skill](https://github.com/leonxlnx/taste-skill) for
-landing pages. It's too large to copy, so `design` clones it into
-`~/.cache/taste-skill` when it needs it.
+`design` and `lay-out-options` share a [UI research guide](skills/design/guides/ui-research/GUIDE.md)
+for deciding how an interaction should work.
+
+`design` keeps its layout and copywriting guidance local. For standalone
+sites and new dashboards, the [frontend design guide](skills/design/guides/frontend-design/GUIDE.md#tasteskill-tools)
+uses TasteSkill's compact release on demand. Its tools need Node 22+ and
+a Chromium browser for responsive checks.
 
 ## Global instructions
 
@@ -74,8 +78,8 @@ points there instead of repeating it.
 | `standards` | [no-use-effect](https://github.com/factory-ai/factory-plugins/tree/master/plugins/typescript/skills/no-use-effect) | Factory |
 | `standards`, `design` | [nando-skill](https://github.com/nandorojo/nando-skill) | Fernando Rojo |
 | `design` (`frontend-design` guide) | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic |
-| `design` (`emil-design-eng`, `animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `break-ui` guides) | [skill](https://github.com/emilkowalski/skill), [skills](https://github.com/emilkowalski/skills) | Emil Kowalski |
-| `design` (landing pages) | [taste-skill](https://github.com/leonxlnx/taste-skill) | leonxlnx |
+| `design` (`ui-research`, `emil-design-eng`, `animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `break-ui` guides) | [skill](https://github.com/emilkowalski/skill), [skills](https://github.com/emilkowalski/skills) | Emil Kowalski |
+| `design` (layout and copywriting), `standards` (UI checks) | [TasteSkill and Taste Copywriting](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.6.0) | Leonxlnx |
 | `stacked-prs` | [gh-stack skill](https://github.com/github/gh-stack/tree/main/skills/gh-stack) | GitHub |
 | `stacked-prs` | [dsh-merging-stacked-prs](https://github.com/deepseek-ai/deepseek-harness/tree/main/.agents/skills/dsh-merging-stacked-prs) | DeepSeek |
 | `pr-writing` | [What My Pull Requests Look Like Now](https://hugorcd.com/writing/what-my-pull-requests-look-like-now) and his `pr-writing` skill | Hugo Richard |

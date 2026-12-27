@@ -1,76 +1,48 @@
 ---
 name: design
-description: UI design, polish, motion, and landing pages. Use when building or redesigning UI, choosing an aesthetic, polishing components, adding or reviewing animation and motion (web or Expo/React Native), stress-testing UI with worst-case data, or building a landing or marketing page.
+description: Research UI patterns, design or critique sites and apps, and build dashboards, landing pages, and portfolios. Use for layout, component polish, web and UI copywriting, animation on the web or in Expo/React Native, and stress-testing UI with realistic data.
 ---
 
 # Design
 
-This skill routes to detailed guides. Pick the guides that match the task,
-read each one in full before you start, and follow it. Several can apply at
-once, for example `frontend-design` with `animate`.
-
-Paths below are relative to this skill's folder. Each guide lives in
-`guides/<name>/GUIDE.md`, and the files it mentions sit next to it. When a
-guide points to another guide by name, read `guides/<that name>/GUIDE.md`.
-The animation rules, values, and checklist all guides share are in
-`guides/review-animations/STANDARDS.md`.
-
-The project's own design system, tokens, and components come first.
-
-## Rules for every screen
-
-- **Every element earns its space.** Each heading, button, status line, and
-  border must help the user understand or do something. Remove headings that
-  repeat what's obvious, status text that says nothing new ("Viewing
-  computer"), and containers that only mark where one component ends.
-- **One control per intent.** If two buttons do the same thing, merge them,
-  or make the difference clear in the user's words.
-- **Keep secondary actions out of the way.** Admin and lifecycle actions (stop,
-  delete, reset) go somewhere deliberate, not permanently on the main screen.
-  Don't hide a truly essential action just to cut the button count.
-- **Review the whole screen,** not each component alone. A page header, a
-  toolbar, and an embedded viewer's toolbar are one experience.
-- **Loading looks like the loaded layout.** The pending state uses the same
-  frame, alignment, and markers as the content, so nothing jumps when data
-  arrives. Don't show fake data or enabled actions before it does.
-- **Keep content on screen during a refresh,** including after one fails.
-- **Progress shows on the trigger.** The button that started an action shows
-  its progress ("Save" → "Saving…") and keeps its size. Don't add a separate
-  "Saving…" row.
-- **Errors appear next to what failed** and stay until resolved. Use a toast
-  only when there's no better place.
-- **Test the transitions,** not just the final screenshot: loading to content,
-  error to retry to success, on desktop and narrow screens, with long text.
-
-## Which guide
+Start with the project's design system, tokens, components, and vocabulary.
+Read the matching guides in `guides/<name>/GUIDE.md`. Combine them when the
+work calls for it. For a wording change alone, read only `copywriting`.
+For a diff or PR, the review format in `standards` takes precedence over
+individual guides' critique formats.
 
 | Task | Guide |
 | --- | --- |
-| Build new UI or reshape an existing one; pick an aesthetic direction and typography | `frontend-design` |
-| Polish components and the small details that make UI feel good; design critique | `emil-design-eng` |
-| Build a landing page, marketing site, or company site, or fix a page that looks generic or "AI-made" | `taste` (see below) |
-| Animate something on the web: transitions, motion, making a component feel alive | `animate` |
-| Animate in Expo or React Native: gestures, sheets, screen transitions, press feedback, haptics | `animate-expo` |
+| Research how other products handle an interaction and recommend what fits here | `ui-research` |
+| Design or critique a site, dashboard, or app layout. Choose type and color or fix a generic-looking page | `frontend-design` |
+| Write or edit website copy, navigation labels, button text, forms, or messages | `copywriting` |
+| Polish a component or critique its interaction details | `emil-design-eng` |
+| Build web animations and transitions | `animate` |
+| Build gestures, transitions, press feedback, or haptics in Expo or React Native | `animate-expo` |
 | Critique existing animation or motion code | `review-animations` |
 | Audit a whole codebase's motion and plan improvements | `improve-animations` |
 | Find places that should animate but don't | `find-animation-opportunities` |
-| Stress-test UI with worst-case data: long text, empty states, huge numbers, other scripts | `break-ui` |
+| Stress-test UI with worst-case data, empty states, huge numbers, or other scripts | `break-ui` |
 
-## taste
+The motion guides share [animation standards](guides/review-animations/STANDARDS.md).
 
-`taste` is the [taste-skill](https://github.com/leonxlnx/taste-skill) kit for
-landing and marketing pages. It is too large to copy here (about 40 MB of
-assets), so fetch it when you need it:
+## Rules for every screen
 
-```bash
-cache="$HOME/.cache/taste-skill"
-if [ -d "$cache/.git" ]; then git -C "$cache" pull -q --ff-only; else git clone -q --depth 1 https://github.com/leonxlnx/taste-skill "$cache"; fi
-```
-
-Then read `$HOME/.cache/taste-skill/skills/taste-skill/SKILL.md` and follow
-it. Where it says `<skill>`, it means
-`$HOME/.cache/taste-skill/skills/taste-skill`. It needs Node 22 or later and
-a Chromium browser for its checks.
-
-Use it for standalone marketing pages. Inside an existing product with its
-own design system, use `frontend-design` and `emil-design-eng` instead.
+- **Review the whole screen.** Look at the header, toolbar, and embedded
+  controls together. Merge duplicate actions or clarify the difference.
+  Cut headings, status lines, and borders that add no information. Keep
+  essential actions in reach. Put occasional actions like reset or delete
+  where people would look for them.
+- **Keep controls beside what they change.** Show progress on the trigger
+  ("Save" → "Saving…") without changing its size. Preserve the user's input,
+  selection, and place through retries. Return focus when a dialog closes.
+- **Distinguish first load, empty, and refresh.** On first load, reserve the
+  final layout without fake values or actions that depend on missing data.
+  Show an empty result as such. Keep the current result visible through a
+  refresh, even if it fails.
+- **Put errors next to what failed.** Keep them there until resolved. Use a
+  toast only when there's no better place.
+- **Try the changed flow.** Check narrow and wide layouts with realistic long
+  text. Follow the main action through loading, failure, retry, and success
+  where applicable. Check visible focus, keyboard navigation, and reduced
+  motion where supported.
