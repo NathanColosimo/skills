@@ -74,7 +74,7 @@ Unbreakable strings: they have no spaces, so the browser has nowhere to wrap the
 | `142%` / `-3%` | Progress bars and meters past their bounds |
 | `null` / `undefined` / `NaN` | Rendered literally |
 | `1.284` in `de-DE` vs `1,284` in `en-US` | Locale formatting; hardcoded separators are wrong for half the world |
-| A value that changes live (`99` → `100`) | Width jump and jitter without `tabular-nums` |
+| A live counter (`11` → `88`, then `99` → `100`) | Uneven digit widths or an extra digit pushing nearby controls |
 
 ## Collections
 
