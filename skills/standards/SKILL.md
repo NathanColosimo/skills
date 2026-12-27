@@ -100,6 +100,10 @@ When a change makes something unnecessary, delete it in the same change.
   overload.
 - **No do-nothing code.** Delete identity functions, pass-through wrappers,
   empty handlers, and helpers that only forward their arguments.
+- **No one-line helpers.** Write the line where it's used. A second caller, a
+  clearer name, or a type guard is not a reason to keep one. Keep it only when
+  a mismatch between places would break data, like how an ID is built, or when
+  this skill asks for it (`useMountEffect`).
 - **No speculative generality.** No extension points, options, or config for
   things that don't vary.
 - **Delete branches that can no longer happen:** a removed platform, a retired

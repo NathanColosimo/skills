@@ -33,6 +33,9 @@ the concrete requirement it misses. A smaller line count alone proves little.
 
 ## 4. Cut what the design no longer needs
 
+List every function the change adds, with its length and number of callers.
+Inline each one-liner, or say in the report why it stays.
+
 Delete anything the named cases no longer need. Repeat until a pass removes
 nothing. Keep focused regression tests for distinct failures. Before removing
 or combining tests, point to the surviving assertion for each failure on the
