@@ -13,6 +13,17 @@ Use one row per issue.
 | --- | --- | --- |
 | A menu closes as the pointer crosses a gap | Extend the hover area across the gap | The pointer can reach the submenu |
 
+## Check the web interaction
+
+- **Disable the cache and throttle the network.** At phone and desktop
+  widths, watch what shifts as fonts, images, and data arrive. Check again
+  after an interaction. Does a late update move a button out from under
+  the pointer?
+- **Complete the flow by keyboard alone.** Tab forward and back. Open, use,
+  and dismiss menus and dialogs. Look for skipped controls, hidden focus,
+  or no way out. After dismissal, check that focus returns to the trigger
+  or a logical next control if the trigger is gone.
+
 ## Building components people love
 
 These come from building Sonner, the toast library, and apply to any

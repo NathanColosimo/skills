@@ -114,6 +114,11 @@ Look at the worst case for each failure below. Check it:
 - in **dark mode** and **RTL** (`dir="rtl"` on a wrapper), if the product
   supports them.
 
+For skeletons, measure the loaded component at each width first, including
+when text wraps. Hold the request open, then release it. Compare dimensions
+and nearby control positions before and after. If they jump, recommend
+sharing the loaded layout's sizing rules with the skeleton.
+
 If you have browser tooling, screenshot both states at each width and compare.
 If you don't, reason from the CSS, and say which findings you saw and which
 you inferred.
@@ -133,7 +138,8 @@ you inferred.
 | Wrong initials (`J` for "Jo", `CI` for "… Montgomery III", `�` for a name starting with an emoji) | `.split(' ')[0][0]`-style code | Initials from grapheme clusters (`Intl.Segmenter`), first and last word, a fallback icon |
 | An orphaned `—` or empty line where the role was | Placeholder shown for a missing optional field | Omit the line, or reserve its height on purpose |
 | "1 members", "0 member" | Hardcoded plural | `Intl.PluralRules`, or separate strings per count |
-| Numbers jitter as they update; columns misalign | Proportional digits | `font-variant-numeric: tabular-nums` |
+| Numbers of equal length jitter or misalign | Proportional digits | `font-variant-numeric: tabular-nums` |
+| A growing counter moves the next control | An extra digit or separator takes more space even with tabular digits | Reserve room for the widest expected formatted value or position the control independently |
 | `1284`, `1,284.000000001`, `NaN`, `undefined` | Raw number rendered | `Intl.NumberFormat` in the user's locale; guard null |
 | A translated button label overflows | Fixed-width button | Size from content with `min-width`, never a fixed `width` |
 | Diacritics or tall scripts (Vietnamese, Thai) clipped | Tight `line-height` with `overflow: hidden` | Looser `line-height`, or no clipping on text |
