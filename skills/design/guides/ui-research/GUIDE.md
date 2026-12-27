@@ -32,4 +32,4 @@ could settle.
 For a requested handoff, reuse the findings. Give the next agent the goal,
 relevant files, decisions and reasons, linked evidence, and open choices.
 
-<!-- Adapted from Emil Kowalski's ui-research. See LICENSE. -->
+<!-- Adapted from Emil Kowalski's ui-research (MIT). -->

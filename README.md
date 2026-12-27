@@ -25,8 +25,8 @@ work; see [Attribution](#attribution) at the end.
 
 Guides are workflows that install only as part of their parent skill, so
 they don't show up as skills of their own. They're my own edited copies of
-other people's skills, trimmed and rewritten. They don't sync from upstream,
-and each keeps its original license.
+other people's skills, trimmed and rewritten. They don't sync from upstream.
+[Attribution](#attribution) lists where each one came from.
 
 `design` and `lay-out-options` share a [UI research guide](skills/design/guides/ui-research/GUIDE.md)
 for deciding how an interaction should work.

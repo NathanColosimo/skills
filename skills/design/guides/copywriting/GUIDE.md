@@ -34,4 +34,4 @@ Read the words in place. Check that headings, labels, and messages each add
 something, and that wrapping or truncation doesn't hide the difference
 between choices.
 
-<!-- Adapted from Taste Copywriting v2.6.0 by Leonxlnx. See LICENSE. -->
+<!-- Adapted from Taste Copywriting v2.6.0 by Leonxlnx (MIT). -->
