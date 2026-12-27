@@ -218,8 +218,8 @@ The type system should make invalid states fail to compile.
 
 ## 11. React and UI code
 
-When changing or reviewing UI, use [design](../design/SKILL.md) for layout,
-copy, and visible states.
+For UI state logic, use only the [screen rules](../design/SKILL.md#rules-for-every-screen)
+from `design`. Follow its guides when the task also calls for design work.
 
 - **Don't manage promise state by hand.** No `setLoading(true)`, `await`,
   `setError()` sequences in a component or hook. Use the query library
