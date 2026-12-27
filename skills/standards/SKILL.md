@@ -155,6 +155,10 @@ follow-up.
 - **Add as little state as possible.** Before adding a state variable or store
   field, name the independent fact it holds. If you can compute the value from
   data you already have, compute it where you need it.
+- **Trace the workflow behind a set of flags.** Name the valid states and
+  the events that move between them. Use one status for mutually exclusive
+  phases, reusing the library's status when it fits. Keep independent facts
+  separate. A details panel can stay open through a retry.
 - **Store IDs, not copies.** Keep `selectedUserId` and look the user up in the
   data you already fetched. A copied object goes stale.
 - **Don't mirror server data.** Fetched data lives in its fetch cache, not in

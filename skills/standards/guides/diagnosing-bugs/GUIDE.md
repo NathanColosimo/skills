@@ -71,6 +71,11 @@ suspects and becomes the regression test.
 
 ## 3. List hypotheses
 
+For a recurring bug, read recent fixes and their regression tests in the
+affected code. What change to the design or user flow would have prevented
+several of those failures? Similar symptoms alone don't establish a shared
+cause. In phase 4, test the explanation against each repro.
+
 Write 3-5 possible causes, ranked, before testing any of them. Stopping at
 one anchors you on the first plausible idea.
 
