@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Update our PR or close it if clearly superseded"
+  default_prompt: "Use $catch-up to bring our PR up to date or close it if clearly superseded, then tell me where things stand."
