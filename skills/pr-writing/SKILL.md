@@ -74,11 +74,15 @@ there are any.>
 ## Changes
 - <One bullet per idea: what and why. Not a file list.>
 
+## Decisions to review
+- <A choice the user might want made differently, in their terms, and the
+  alternative: a default, a behavior, a look, something left out.>
+
 ## Evidence
 <Captures, output, or measurements. See "Evidence".>
 
 ## Notes
-- <Only what a reviewer needs: trade-offs, what's untested, follow-ups.>
+- <Only what a reviewer needs: what's untested, follow-ups.>
 ```
 
 - Leave out any section or line that would be empty.
@@ -95,8 +99,8 @@ there are any.>
   better than the table. Mark any number you worked out from the code and
   didn't measure. How you measured goes in Evidence.
 - Stack and history notes go in **Depends on** or Notes, not in Why.
-- If the repo has a PR template, put In short and Impact above it, and fill in
-  the template for the rest.
+- If the repo has a PR template, put In short, Impact and Decisions to review
+  above it, and fill in the template for the rest.
 
 The first line tells the reviewer how much of a person is behind the change:
 
