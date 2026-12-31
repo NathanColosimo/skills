@@ -60,6 +60,8 @@ matters.>
 
 - **Type:** <bug fix | security fix | feature | performance | refactor | docs | chore>
 - **Risk:** <Low | Medium | High>. <What breaks if this is wrong, and who notices.>
+- **Simplified:** <+180/-10 to +58/-19, and what went. If nothing went, the
+  requirement that rules out a smaller design.>
 - **Depends on:** <#123, or what must happen first>
 
 ## Impact
@@ -146,6 +148,9 @@ Show what you saw, in the form that fits the change:
 ## Filing
 
 - If the branch already has a PR, update it.
+- Every PR gets the [simplify guide](../standards/guides/simplify/GUIDE.md)
+  first. If it hasn't run on this change, run it now, then fill in
+  **Simplified**.
 - Read the final diff first. The description must match it.
 - Open a ready PR, not a draft, so review bots run. File a stack with
   `stacked-prs`.

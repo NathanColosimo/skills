@@ -22,8 +22,8 @@ deleting data. Ask first.
 ## 1. Merge
 
 1. Find the PR (the one in this thread, or the one the user names) and check
-   `full-send`'s merge gate on its latest head. If proof or review never
-   happened, stop and say so.
+   `full-send`'s merge gate on its latest head. If proof, the simplify
+   pass, or review never happened, stop and say so.
 2. Right before merging, fetch and check the PR again. Then merge with the
    repo's method: check the allowed methods and recent merged PRs. With a
    merge queue, `gh pr merge <n>` queues it. A stacked PR merges with
