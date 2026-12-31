@@ -1,5 +1,6 @@
 - Before filing, updating, or reviewing a PR, apply the `standards` skill. When writing a PR description or posting a PR comment, follow the `pr-writing` skill.
 - Clone a repo you only want to read, and start any throwaway project, in `~/code/tmp`. The top of `~/code` is for my own projects.
+- Don't click through Mac apps with `cua-driver` or `ardia computer`, and don't install them. Open the right window or settings pane if you can, then give me short numbered steps.
 
 ## How to respond
 

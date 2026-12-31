@@ -45,8 +45,10 @@ Run the checks and repeat the step 2 proof for anything you changed.
 
 ## 5. Decide whether it should exist
 
-If what's left fixes something small, say so and recommend closing the PR or
-dropping the change. A small benefit doesn't justify the cost of keeping code.
+Simplifying cuts code, not features. A small feature that works and stands on
+its own can stay, whatever its line count. Recommend dropping a feature or
+closing the PR only when what's left doesn't work properly, or costs more to
+keep than the benefit is worth. Name that cost.
 
 ## 6. Report
 

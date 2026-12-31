@@ -58,6 +58,9 @@ npx skills update -g -y
 
 Edit this repo, not the installed copies. An update overwrites those.
 
+Each skill has one job. When you edit one, cut before you add, and keep it
+short enough to skim.
+
 Each rule has one home. When a skill needs a rule that another one owns, it
 points there instead of repeating it.
 

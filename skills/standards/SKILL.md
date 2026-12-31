@@ -104,6 +104,12 @@ When a change makes something unnecessary, delete it in the same change.
   clearer name, or a type guard is not a reason to keep one. Keep it only when
   a mismatch between places would break data, like how an ID is built, or when
   this skill asks for it (`useMountEffect`).
+- **No names for short expressions** that can be written where they're used:
+  `z.uuidv7()` in place, not `const id = z.uuidv7()` somewhere else. The same
+  goes for a small options object spread into calls, and a hook's whole result
+  passed on as props. A reader shouldn't have to jump around to see what a
+  line does. Keep a name for a long shared chunk, or a value that two places
+  must agree on.
 - **No speculative generality.** No extension points, options, or config for
   things that don't vary.
 - **Delete branches that can no longer happen:** a removed platform, a retired
@@ -132,10 +138,11 @@ from section 0 that comes back without it:
 - a compatibility path or feature detection;
 - an option bag, wrapper, or one-use helper.
 
-Before you add one, look for the general fix that makes it unnecessary. When
-several special cases share a cause, fix the cause once. If that fix is bigger
-than this change, make the small fix and list the structural one as a
-follow-up.
+Before you add one, look for the general fix that makes it unnecessary. A
+feature that needs a pile of new states, notices and fallbacks around an
+existing flow should change that flow instead. When several special cases
+share a cause, fix the cause once. If that fix is bigger than this change, make
+the small fix and list the structural one as a follow-up.
 
 ## 6. Shape
 
