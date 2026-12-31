@@ -1,16 +1,20 @@
 ---
 name: catch-up
 description: >-
-  Get back into an old thread, branch, or PR. Use for "catch up", "catch me
-  up", "do we still need this?", or requests to modernize or rebase an old PR
-  or branch.
+  Catch up on an old thread, branch, or PR. "Catch up" and "catch me up" can
+  update our PR or close it if clearly superseded. Also use for "do we still
+  need this?" and requests to modernize or rebase a PR or branch.
 ---
 
 # Catch up
 
-Find the next useful move. A catch-up alone is a briefing. Investigate as far
-as you can without changing the work or posting anything. If the user also
-asked you to act, carry that through within the scope they gave you.
+“Catch up”, “catch me up” and `$catch-up` authorize you to bring this task's
+own open PR up to date, including a lease-protected force-push, or close it
+when clearly superseded. Do that without asking. Never merge on a catch-up.
+
+Respect narrower requests. A status-only request or “do we still need this?”
+alone is read-only. “Modernize” or “rebase” alone only permits updating the
+target. Leave other people's PRs alone.
 
 ## What still needs doing?
 
@@ -24,18 +28,21 @@ other open or merged PRs tackling the same problem. Follow the evidence that
 could change the decision. For example, try the original failing case on the
 base, or trace whether anything still calls the code this branch fixes.
 
-- If the need is gone, skip the rebase and show why it's safe to move on.
-  A closed PR or a competing patch alone doesn't prove the problem is solved.
-  When in doubt, keep the work and say what would settle it.
+Act within the permissions above. Where an action falls outside the request,
+give the recommendation instead.
+
+- If a merged fix or a clear replacement covers the whole goal, close our
+  PR. Verify the behavior or compare the actual changes, then recheck that
+  our PR is still open and unchanged before closing. Link the replacement in
+  your briefing. Partial or uncertain coverage means keep the PR open.
+- If the need disappeared for another reason, such as a retired feature,
+  skip the rebase and recommend closing.
 - If the goal still matters but the design no longer fits, propose the
   smallest rewrite. Stop before rebasing unless asked to do the rework.
-- Otherwise, focus on the part still missing. Leave out anything the base
-  already covers.
+- Modernize a behind PR when the goal and approach still hold. Keep the
+  part still missing and leave out anything the base already covers.
 
-## When asked to modernize or rebase
-
-Modernizing a PR includes updating its branch. Get explicit permission to
-close, merge, retarget or comment.
+## Modernize
 
 For a local rebase, start at the local tip, including unpushed commits. For
 a PR update, fetch and record its remote head and start there. Use a separate

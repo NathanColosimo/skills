@@ -5,9 +5,9 @@ description: Take over existing work. Use when the user asks to take over a PR, 
 
 # Takeover
 
-Use [catch-up](../catch-up/SKILL.md) to find what remains of the original
-goal before starting a continuation. If the goal still stands, finish it,
-including any rework it needs.
+Use [catch-up](../catch-up/SKILL.md) in read-only mode on the source to find
+what remains of the original goal. If it still stands, finish it, including
+any rework it needs.
 
 For a replacement PR, bring the original commits onto a new branch and add
 your fixes separately. Honor requests to continue in place or in a stack.

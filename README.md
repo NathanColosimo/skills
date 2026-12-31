@@ -13,7 +13,7 @@ work; see [Attribution](#attribution) at the end.
 | `review-loop` | "review loop", "astra loop", "council" | Has other models review the change, answers their findings, and simplifies the result. |
 | `pr-writing` | "file a PR" (and automatic for comments) | Writes branch names, PR titles, descriptions, and comments. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots until it's ready, and fixes real findings. |
-| `catch-up` | "catch me up", "modernize" | Checks what still needs doing on a thread, branch, or PR. Rebases when asked to modernize. |
+| `catch-up` | "catch me up", "modernize" | Catches up on old work. Can force-push a rebase or close our superseded PR. Say "status only" for a briefing. |
 | `stacked-prs` | "stacked PRs", "stack" | Creates, restacks, and merges GitHub's native stacked PRs with `gh stack`. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or thread, and keeps their credit. |
 | `grilling` | "grill me" | Questions me about a plan in rounds until we agree on every decision. |
