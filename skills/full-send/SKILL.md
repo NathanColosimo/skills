@@ -55,8 +55,6 @@ test. Use the most direct proof the change allows:
 All of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
-- You ran the simplify guide, and the PR's **Simplified** line matches the
-  final diff.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason. A bot asking for "human review" doesn't block when you have
