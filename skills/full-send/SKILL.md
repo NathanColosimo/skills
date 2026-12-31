@@ -25,14 +25,17 @@ It gives you permission to:
 1. **Finish the change,** following `standards`. Branch first if you're on
    the default branch.
 2. **Prove it.** See "Proof".
-3. **Simplify and get review** with `review-loop`.
-4. **Rebase** onto the latest base and re-run the checks. Redo the proof for
+3. **Simplify it.** Open the
+   [simplify guide](../standards/guides/simplify/GUIDE.md) and do every step
+   on the whole diff. Never skip this or leave it to a reviewer.
+4. **Get review** with `review-loop`.
+5. **Rebase** onto the latest base and re-run the checks. Redo the proof for
    any behavior that simplifying, review, or the rebase changed.
-5. **File the PR** with `pr-writing`.
-6. **Babysit it** with `babysit-pr`. Fix real findings and CI failures, and
+6. **File the PR** with `pr-writing`.
+7. **Babysit it** with `babysit-pr`. Fix real findings and CI failures, and
    prove each fix before you push it.
-7. **Land it** with `land` once the merge gate passes.
-8. **Report** using `land`'s report sections. Put your proof and each
+8. **Land it** with `land` once the merge gate passes.
+9. **Report** using `land`'s report sections. Put your proof and each
    decision you made for the user under **Landing**.
 
 Nobody will prompt you again, so never stop while checks or bots are pending.
