@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "See what still matters on a thread, branch, or PR"
+  default_prompt: "Use $catch-up to tell me where this stands, whether we still need it, and what to do next."

@@ -13,7 +13,7 @@ work; see [Attribution](#attribution) at the end.
 | `review-loop` | "review loop", "astra loop", "council" | Has other models review the change, answers their findings, and simplifies the result. |
 | `pr-writing` | "file a PR" (and automatic for comments) | Writes branch names, PR titles, descriptions, and comments. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots until it's ready, and fixes real findings. |
-| `modernize` | "modernize" | Rebases an old PR and decides whether it should still exist. |
+| `catch-up` | "catch me up", "modernize" | Checks what still needs doing on a thread, branch, or PR. Rebases when asked to modernize. |
 | `stacked-prs` | "stacked PRs", "stack" | Creates, restacks, and merges GitHub's native stacked PRs with `gh stack`. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or thread, and keeps their credit. |
 | `grilling` | "grill me" | Questions me about a plan in rounds until we agree on every decision. |
@@ -50,6 +50,13 @@ npx skills add NathanColosimo/skills -g -a claude-code -a codex -y
 
 ## Update
 
+Moving from `modernize` to `catch-up`? Run the install command above to pick
+up the new skill, then remove the old one on each machine.
+
+```bash
+npx skills remove modernize -g -a claude-code -a codex -y
+```
+
 Push changes here, then on each machine:
 
 ```bash
@@ -75,7 +82,7 @@ points there instead of repeating it.
 
 | Used in | Source | Author |
 | --- | --- | --- |
-| `full-send`, `full-stop`, `modernize`, `takeover`, `babysit-pr` | [tstack](https://github.com/t3dotgg/tstack) | Theo Browne |
+| `full-send`, `full-stop`, `catch-up`, `takeover`, `babysit-pr` | [tstack](https://github.com/t3dotgg/tstack) | Theo Browne |
 | `standards` | [untangle-codebase](https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md) | caldoai |
 | `grilling`, `retro`, `standards` (`tdd`, `diagnosing-bugs` guides) | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock |
 | `standards` | [no-use-effect](https://github.com/factory-ai/factory-plugins/tree/master/plugins/typescript/skills/no-use-effect) | Factory |
