@@ -50,13 +50,6 @@ npx skills add NathanColosimo/skills -g -a claude-code -a codex -y
 
 ## Update
 
-Moving from `modernize` to `catch-up`? Run the install command above to pick
-up the new skill, then remove the old one on each machine.
-
-```bash
-npx skills remove modernize -g -a claude-code -a codex -y
-```
-
 Push changes here, then on each machine:
 
 ```bash
